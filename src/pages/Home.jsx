@@ -115,12 +115,12 @@ const HeroPortrait = React.memo(function HeroPortrait() {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const rendererRef = useRef(null);
-  const previousThemeRef = useRef(theme);
   const [reduceMotion, setReduceMotion] = useState(getPrefersReducedMotion);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
+  const [videoState, setVideoState] = useState({ theme: null, status: 'idle' });
+  const videoStatus = videoState.theme === theme ? videoState.status : 'idle';
+  const videoFailed = videoStatus === 'failed';
+  const isPlaying = videoStatus === 'playing';
+  const hasStarted = isPlaying || videoStatus === 'ended';
   const walkingVideo = theme === 'dark' ? blackWalkingVideo : whiteWalkingVideo;
 
   useEffect(() => {
@@ -138,60 +138,29 @@ const HeroPortrait = React.memo(function HeroPortrait() {
   }, []);
 
   useEffect(() => {
-    if (previousThemeRef.current === theme) return;
-    previousThemeRef.current = theme;
-    setVideoFailed(false);
-    setIsPlaying(false);
-    setHasStarted(false);
-  }, [theme]);
-
-  useEffect(() => {
-    if (reduceMotion || videoFailed) return undefined;
-    let timeoutId;
-    let idleId;
-    const loadVideo = () => setShouldLoad(true);
-    if (window.requestIdleCallback) {
-      idleId = window.requestIdleCallback(loadVideo, { timeout: 1200 });
-      timeoutId = window.setTimeout(loadVideo, 1500);
-    } else {
-      timeoutId = window.setTimeout(loadVideo, 700);
-    }
-    return () => {
-      window.clearTimeout(timeoutId);
-      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
-    };
-  }, [reduceMotion, videoFailed]);
-
-  useEffect(() => {
     if (reduceMotion || videoFailed) return undefined;
     try {
       rendererRef.current = createStackedAlphaRenderer(canvasRef.current);
     } catch (error) {
       console.error('Hero walking animation could not be initialized.', error);
-      setVideoFailed(true);
+      setVideoState({ theme, status: 'failed' });
       return undefined;
     }
     return () => {
       if (rendererRef.current) rendererRef.current.dispose();
       rendererRef.current = null;
     };
-  }, [reduceMotion, videoFailed]);
+  }, [reduceMotion, videoFailed, theme]);
 
   useEffect(() => {
     if (reduceMotion) {
       if (videoRef.current) videoRef.current.pause();
-      setIsPlaying(false);
+      setVideoState({ theme, status: 'idle' });
     }
-  }, [reduceMotion]);
+  }, [reduceMotion, theme]);
 
   useEffect(() => {
-    if (videoFailed) {
-      setIsPlaying(false);
-    }
-  }, [videoFailed]);
-
-  useEffect(() => {
-    if (!shouldLoad || reduceMotion || videoFailed) return undefined;
+    if (reduceMotion || videoFailed) return undefined;
     const video = videoRef.current;
     if (!video) return undefined;
     video.muted = true;
@@ -201,12 +170,12 @@ const HeroPortrait = React.memo(function HeroPortrait() {
       playPromise.catch((error) => {
         if (!error || error.name !== 'AbortError') {
           console.error('Hero walking animation could not be played.', error);
-          setVideoFailed(true);
+          setVideoState({ theme, status: 'failed' });
         }
       });
     }
     return () => video.pause();
-  }, [shouldLoad, reduceMotion, videoFailed, theme]);
+  }, [reduceMotion, videoFailed, theme]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -232,7 +201,7 @@ const HeroPortrait = React.memo(function HeroPortrait() {
     };
     animationFrame = window.requestAnimationFrame(drawFrame);
     return () => window.cancelAnimationFrame(animationFrame);
-  }, [isPlaying, reduceMotion, videoFailed]);
+  }, [isPlaying, reduceMotion, videoFailed, theme]);
 
   return (
     <div className={`hero-portrait-stage relative inline-block w-auto max-w-full lg:h-full${theme === 'dark' ? ' is-dark' : ''}`}>
@@ -244,7 +213,7 @@ const HeroPortrait = React.memo(function HeroPortrait() {
         decoding="async"
         width={908}
         height={1349}
-        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${hasStarted && !reduceMotion && !videoFailed ? ' opacity-0' : ' opacity-100'}`}
+        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${reduceMotion || videoFailed ? ' opacity-100' : ' opacity-0'}`}
         draggable={false}
       />
       <canvas
@@ -252,10 +221,11 @@ const HeroPortrait = React.memo(function HeroPortrait() {
         aria-hidden="true"
         className={`hero-walk-canvas${hasStarted && !videoFailed ? ' is-visible' : ''}`}
       />
-      {!reduceMotion && (
+      {!reduceMotion && !videoFailed && (
         <video
           ref={videoRef}
-          src={shouldLoad && !videoFailed ? walkingVideo : undefined}
+          key={theme}
+          src={walkingVideo}
           muted
           playsInline
           preload="none"
@@ -263,18 +233,20 @@ const HeroPortrait = React.memo(function HeroPortrait() {
           disableRemotePlayback
           aria-hidden="true"
           onPlaying={() => {
-            setHasStarted(true);
-            setIsPlaying(true);
+            if (rendererRef.current && videoRef.current) {
+              rendererRef.current.draw(videoRef.current);
+            }
+            setVideoState({ theme, status: 'playing' });
           }}
           onEnded={() => {
             if (rendererRef.current && videoRef.current) {
               rendererRef.current.draw(videoRef.current);
             }
-            setIsPlaying(false);
+            setVideoState({ theme, status: 'ended' });
           }}
           onError={(event) => {
             console.error('Hero walking animation failed to load.', event.currentTarget.error);
-            setVideoFailed(true);
+            setVideoState({ theme, status: 'failed' });
           }}
           className="absolute h-px w-px opacity-0 pointer-events-none"
         />
@@ -295,7 +267,6 @@ const HeroPortrait = React.memo(function HeroPortrait() {
           height: 100%;
           opacity: 0;
           transform: translateX(-50%);
-          transition: opacity 400ms ease;
           pointer-events: none;
         }
         .hero-walk-canvas.is-visible {
