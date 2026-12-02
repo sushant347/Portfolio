@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Github, Instagram, Mail, Phone, ExternalLink, Download } from 'lucide-react';
-import mePhoto from '../components/images/MePhotoo.png';
+import { useTheme } from '../context/ThemeContext';
+import mePhoto from '../components/images/MePhotoo.webp';
+import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
+import blackWalkingVideo from '../components/images/hero_walk_black.mp4';
 
 const roles = [
   'Full Stack Developer',
@@ -8,6 +11,303 @@ const roles = [
   'Machine Learning Builder',
   'Computer Engineer',
 ];
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+const getPrefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+const createStackedAlphaRenderer = (canvas) => {
+  const gl = canvas.getContext('webgl', {
+    alpha: true,
+    antialias: false,
+    premultipliedAlpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: 'low-power',
+  });
+  if (!gl) throw new Error('WebGL is unavailable');
+
+  const compileShader = (type, source) => {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error('Unable to create hero video shader');
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const message = gl.getShaderInfoLog(shader);
+      gl.deleteShader(shader);
+      throw new Error(message || 'Unable to compile hero video shader');
+    }
+    return shader;
+  };
+
+  const vertexShader = compileShader(
+    gl.VERTEX_SHADER,
+    'attribute vec2 position; varying vec2 uv; void main() { gl_Position = vec4(position, 0.0, 1.0); uv = position * 0.5 + 0.5; }'
+  );
+  const fragmentShader = compileShader(
+    gl.FRAGMENT_SHADER,
+    'precision mediump float; uniform sampler2D videoFrame; varying vec2 uv; void main() { vec3 color = texture2D(videoFrame, vec2(uv.x * 0.5, uv.y)).rgb; float alpha = texture2D(videoFrame, vec2(0.5 + uv.x * 0.5, uv.y)).r; gl_FragColor = vec4(color, alpha); }'
+  );
+  const program = gl.createProgram();
+  if (!program) throw new Error('Unable to create hero video program');
+  gl.attachShader(program, vertexShader);
+  gl.attachShader(program, fragmentShader);
+  gl.linkProgram(program);
+  gl.deleteShader(vertexShader);
+  gl.deleteShader(fragmentShader);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    const message = gl.getProgramInfoLog(program);
+    gl.deleteProgram(program);
+    throw new Error(message || 'Unable to link hero video program');
+  }
+
+  const position = gl.getAttribLocation(program, 'position');
+  const buffer = gl.createBuffer();
+  const texture = gl.createTexture();
+  if (position < 0 || !buffer || !texture) {
+    gl.deleteProgram(program);
+    throw new Error('Unable to initialize hero video renderer');
+  }
+
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+    gl.STATIC_DRAW
+  );
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(gl.getUniformLocation(program, 'videoFrame'), 0);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+  return {
+    draw(video) {
+      const width = Math.floor(video.videoWidth / 2);
+      const height = video.videoHeight;
+      if (!width || !height || video.readyState < 2) return;
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      gl.viewport(0, 0, width, height);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    },
+    dispose() {
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
+  };
+};
+
+const HeroPortrait = React.memo(function HeroPortrait() {
+  const { theme } = useTheme();
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+  const rendererRef = useRef(null);
+  const previousThemeRef = useRef(theme);
+  const [reduceMotion, setReduceMotion] = useState(getPrefersReducedMotion);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const walkingVideo = theme === 'dark' ? blackWalkingVideo : whiteWalkingVideo;
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+    const onChange = (e) => {
+      setReduceMotion(e.matches);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else mq.addListener(onChange);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', onChange);
+      else mq.removeListener(onChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (previousThemeRef.current === theme) return;
+    previousThemeRef.current = theme;
+    setVideoFailed(false);
+    setIsPlaying(false);
+    setHasStarted(false);
+  }, [theme]);
+
+  useEffect(() => {
+    if (reduceMotion || videoFailed) return undefined;
+    let timeoutId;
+    let idleId;
+    const loadVideo = () => setShouldLoad(true);
+    if (window.requestIdleCallback) {
+      idleId = window.requestIdleCallback(loadVideo, { timeout: 1200 });
+      timeoutId = window.setTimeout(loadVideo, 1500);
+    } else {
+      timeoutId = window.setTimeout(loadVideo, 700);
+    }
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+    };
+  }, [reduceMotion, videoFailed]);
+
+  useEffect(() => {
+    if (reduceMotion || videoFailed) return undefined;
+    try {
+      rendererRef.current = createStackedAlphaRenderer(canvasRef.current);
+    } catch (error) {
+      console.error('Hero walking animation could not be initialized.', error);
+      setVideoFailed(true);
+      return undefined;
+    }
+    return () => {
+      if (rendererRef.current) rendererRef.current.dispose();
+      rendererRef.current = null;
+    };
+  }, [reduceMotion, videoFailed]);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      if (videoRef.current) videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    if (videoFailed) {
+      setIsPlaying(false);
+    }
+  }, [videoFailed]);
+
+  useEffect(() => {
+    if (!shouldLoad || reduceMotion || videoFailed) return undefined;
+    const video = videoRef.current;
+    if (!video) return undefined;
+    video.muted = true;
+    video.load();
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((error) => {
+        if (!error || error.name !== 'AbortError') {
+          console.error('Hero walking animation could not be played.', error);
+          setVideoFailed(true);
+        }
+      });
+    }
+    return () => video.pause();
+  }, [shouldLoad, reduceMotion, videoFailed, theme]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const renderer = rendererRef.current;
+    if (!isPlaying || !video || !renderer) return undefined;
+
+    if (video.requestVideoFrameCallback) {
+      let frameId;
+      const drawFrame = () => {
+        renderer.draw(video);
+        frameId = video.requestVideoFrameCallback(drawFrame);
+      };
+      frameId = video.requestVideoFrameCallback(drawFrame);
+      return () => {
+        if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameId);
+      };
+    }
+
+    let animationFrame;
+    const drawFrame = () => {
+      renderer.draw(video);
+      animationFrame = window.requestAnimationFrame(drawFrame);
+    };
+    animationFrame = window.requestAnimationFrame(drawFrame);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [isPlaying, reduceMotion, videoFailed]);
+
+  return (
+    <div className={`hero-portrait-stage relative inline-block w-auto max-w-full lg:h-full${theme === 'dark' ? ' is-dark' : ''}`}>
+      <img
+        src={mePhoto}
+        alt="Sushant Gautam"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={908}
+        height={1349}
+        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${hasStarted && !reduceMotion && !videoFailed ? ' opacity-0' : ' opacity-100'}`}
+        draggable={false}
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={`hero-walk-canvas${hasStarted && !videoFailed ? ' is-visible' : ''}`}
+      />
+      {!reduceMotion && (
+        <video
+          ref={videoRef}
+          src={shouldLoad && !videoFailed ? walkingVideo : undefined}
+          muted
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          disableRemotePlayback
+          aria-hidden="true"
+          onPlaying={() => {
+            setHasStarted(true);
+            setIsPlaying(true);
+          }}
+          onEnded={() => {
+            if (rendererRef.current && videoRef.current) {
+              rendererRef.current.draw(videoRef.current);
+            }
+            setIsPlaying(false);
+          }}
+          onError={(event) => {
+            console.error('Hero walking animation failed to load.', event.currentTarget.error);
+            setVideoFailed(true);
+          }}
+          className="absolute h-px w-px opacity-0 pointer-events-none"
+        />
+      )}
+      <style>{`
+        .hero-portrait-stage {
+          overflow: hidden;
+        }
+        .hero-portrait-stage.is-dark {
+          overflow: visible;
+        }
+        .hero-walk-canvas {
+          position: absolute;
+          z-index: 20;
+          bottom: 0;
+          left: 50%;
+          width: auto;
+          height: 100%;
+          opacity: 0;
+          transform: translateX(-50%);
+          transition: opacity 400ms ease;
+          pointer-events: none;
+        }
+        .hero-walk-canvas.is-visible {
+          opacity: 1;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-walk-canvas { display: none; }
+        }
+      `}</style>
+    </div>
+  );
+});
 
 const Home = () => {
   const [currentRole, setCurrentRole] = useState('');
@@ -130,6 +430,7 @@ const Home = () => {
           cx += separatorW;
         }
       });
+
       y = 43.5;
     };
 
@@ -236,6 +537,7 @@ const Home = () => {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.8);
       ensureSpace(LINE + 2);
+
       let x = LEFT + 4.4;
       links.forEach(({ label, url }, i) => {
         setText(ACCENT);
@@ -344,21 +646,7 @@ const Home = () => {
             data-aos-delay="200"
             className="order-1 lg:order-2 w-full lg:w-[44%] flex items-end justify-center lg:justify-end pt-10 lg:pt-0 lg:h-full relative"
           >
-            <img
-              src={mePhoto}
-              alt="Sushant Gautam"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              width={580}
-              height={820}
-              className="relative z-10 w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom transition-transform duration-500 hover:scale-[1.02] select-none lg:-translate-y-3"
-              style={{
-                maskImage: 'linear-gradient(to bottom, black 84%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black 84%, transparent 100%)',
-              }}
-              draggable={false}
-            />
+            <HeroPortrait />
           </div>
 
           {/* ══ LEFT: TEXT — order-2 on mobile so it appears below photo ══ */}
