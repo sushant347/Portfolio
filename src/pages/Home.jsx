@@ -213,7 +213,7 @@ const HeroPortrait = React.memo(function HeroPortrait() {
         decoding="async"
         width={908}
         height={1349}
-        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${reduceMotion || videoFailed ? ' opacity-100' : ' opacity-0'}`}
+        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${reduceMotion || videoFailed || !hasStarted ? ' opacity-100' : ' opacity-0'}`}
         draggable={false}
       />
       <canvas
@@ -227,6 +227,7 @@ const HeroPortrait = React.memo(function HeroPortrait() {
           key={theme}
           src={walkingVideo}
           muted
+          autoPlay
           playsInline
           preload="none"
           disablePictureInPicture

@@ -214,29 +214,36 @@ p {
 
 @media (max-width: 640px) {
   .certificate-carousel {
-    padding: 0 2.8rem 1.25rem;
+    padding: 0 0.25rem 1.25rem;
+  }
+
+  .certificate-card {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 100%;
   }
 
   .certificate-preview {
-    height: 150px;
+    height: 180px;
   }
 
   .certificate-card-body {
-    min-height: 205px;
+    min-height: 0;
   }
 
   .certificate-carousel-control {
-    top: 28%;
+    top: 5.5rem;
     width: 2.35rem;
     height: 2.35rem;
+    background: var(--card-bg);
   }
 
   .certificate-carousel-control-left {
-    left: 0.4rem;
+    left: 0.5rem;
   }
 
   .certificate-carousel-control-right {
-    right: 0.4rem;
+    right: 0.5rem;
   }
 }
 

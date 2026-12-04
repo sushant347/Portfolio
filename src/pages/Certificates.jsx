@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import AOS from 'aos';
 import { Award, BadgeCheck, FileText, Calendar, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import generativeAiCertImg from '../components/images/Generative AI Certificate.png';
 import aiPractitionerCertImg from '../components/images/AI Practitioner Certificate.png';
@@ -81,6 +82,10 @@ const certificates = [
 const Certificates = () => {
   const [carouselPosition, setCarouselPosition] = useState(2);
   const [isCarouselTransitioning, setIsCarouselTransitioning] = useState(true);
+  const swipeStartRef = useRef(null);
+  const [isMobileCarousel, setIsMobileCarousel] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
+  );
   const loopedCertificates = [
     certificates[certificates.length - 2],
     certificates[certificates.length - 1],
@@ -89,6 +94,20 @@ const Certificates = () => {
     certificates[1],
   ];
   const activeCertificate = (carouselPosition - 2 + certificates.length) % certificates.length;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 640px)');
+    const updateCarouselLayout = (event) => setIsMobileCarousel(event.matches);
+    if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', updateCarouselLayout);
+    else mediaQuery.addListener(updateCarouselLayout);
+
+    const refreshTimeout = window.setTimeout(() => AOS.refreshHard(), 0);
+    return () => {
+      if (mediaQuery.removeEventListener) mediaQuery.removeEventListener('change', updateCarouselLayout);
+      else mediaQuery.removeListener(updateCarouselLayout);
+      window.clearTimeout(refreshTimeout);
+    };
+  }, []);
 
   const moveCarousel = (direction) => {
     setIsCarouselTransitioning(true);
@@ -106,6 +125,22 @@ const Certificates = () => {
   const jumpToCertificate = (index) => {
     setIsCarouselTransitioning(true);
     setCarouselPosition(index + 2);
+  };
+
+  const handleSwipeStart = (event) => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    swipeStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleSwipeEnd = (event) => {
+    const swipeStart = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!swipeStart || event.pointerType !== 'touch') return;
+
+    const deltaX = event.clientX - swipeStart.x;
+    const deltaY = event.clientY - swipeStart.y;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    moveCarousel(deltaX < 0 ? 1 : -1);
   };
 
   const handleCarouselTransitionEnd = (event) => {
@@ -161,7 +196,7 @@ const Certificates = () => {
         </header>
 
         {/* Horizontal certificate carousel */}
-        <div className="certificate-carousel-shell relative w-[75vw] max-w-[75vw] mx-auto">
+        <div className="certificate-carousel-shell relative w-full max-w-6xl mx-auto">
           <button
             type="button"
             aria-label="Previous certificate"
@@ -182,12 +217,20 @@ const Certificates = () => {
           <div
             className="certificate-carousel overflow-hidden"
             aria-label="Professional certificates"
+            style={{ touchAction: 'pan-y' }}
+            onPointerDown={handleSwipeStart}
+            onPointerUp={handleSwipeEnd}
+            onPointerCancel={() => {
+              swipeStartRef.current = null;
+            }}
           >
             <div
               className="certificate-carousel-track"
               onTransitionEnd={handleCarouselTransitionEnd}
               style={{
-                transform: `translateX(calc(-${carouselPosition} * (50% + 12px)))`,
+                transform: isMobileCarousel
+                  ? `translateX(calc(-${carouselPosition * 100}% - ${carouselPosition * 24}px))`
+                  : `translateX(calc(-${carouselPosition * 50}% - ${carouselPosition * 12}px))`,
                 transition: isCarouselTransitioning ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
               }}
             >
