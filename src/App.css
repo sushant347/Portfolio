@@ -101,6 +101,11 @@ p {
   scroll-margin-top: 80px;
 }
 
+.project-carousel-control,
+.project-carousel-dots {
+  display: none;
+}
+
 .certificate-carousel {
   width: 100%;
   max-width: 100%;
@@ -213,6 +218,40 @@ p {
 }
 
 @media (max-width: 640px) {
+  .project-carousel-viewport {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    gap: 0;
+  }
+
+  .project-carousel-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-carousel-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+  }
+
+  .project-carousel-control {
+    display: inline-flex;
+  }
+
+  .project-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
   .certificate-carousel {
     padding: 0 0.25rem 1.25rem;
   }

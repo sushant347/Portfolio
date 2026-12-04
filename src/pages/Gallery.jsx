@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, Github } from 'lucide-react';
 import urbanwaveImg from '../components/images/Urbanwave.png';
 import electronestImg from '../components/images/Electronest.png';
 import spaceInvaderImg from '../components/images/space Invader.png';
@@ -117,11 +117,31 @@ const projects = [
 const Gallery = () => {
   const tabs = ['All', 'AI & ML', 'Web Apps', 'Games'];
   const [activeTab, setActiveTab] = useState('All');
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const projectViewportRef = useRef(null);
 
   const filteredProjects = useMemo(
     () => projects.filter((project) => activeTab === 'All' || project.tab === activeTab),
     [activeTab]
   );
+
+  const scrollToProject = (index) => {
+    const projectIndex = Math.max(0, Math.min(index, filteredProjects.length - 1));
+    const viewport = projectViewportRef.current;
+    if (!viewport) return;
+
+    setActiveProjectIndex(projectIndex);
+    viewport.scrollTo({
+      left: projectIndex * viewport.clientWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleProjectScroll = (event) => {
+    const viewportWidth = event.currentTarget.clientWidth;
+    if (!viewportWidth) return;
+    setActiveProjectIndex(Math.round(event.currentTarget.scrollLeft / viewportWidth));
+  };
 
   return (
     <section
@@ -161,7 +181,11 @@ const Gallery = () => {
               <button
                 key={tab}
                 type="button"
-                onClick={() => setActiveTab(tab)}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setActiveProjectIndex(0);
+                  projectViewportRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                }}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
                   activeTab === tab ? 'text-white' : ''
                 }`}
@@ -178,15 +202,21 @@ const Gallery = () => {
           </div>
         </header>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {filteredProjects.map((project, index) => {
-            return (
+        {/* Projects grid with a mobile carousel */}
+        <div className="project-carousel-shell relative">
+          <div
+            ref={projectViewportRef}
+            className="project-carousel-viewport grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            role="region"
+            aria-label="Featured projects"
+            onScroll={handleProjectScroll}
+          >
+            {filteredProjects.map((project, index) => (
               <article
                 key={project.title}
                 data-aos="fade-up"
                 data-aos-delay={index * 80}
-                className="group relative rounded-2xl border flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-2"
+                className="project-carousel-card group relative rounded-2xl border flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-2"
                 style={{
                   background: 'var(--card-bg)',
                   borderColor: 'var(--border-color)',
@@ -278,8 +308,40 @@ const Gallery = () => {
                   </div>
                 </div>
               </article>
-            );
-          })}
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label="Previous project"
+            onClick={() => scrollToProject(activeProjectIndex - 1)}
+            disabled={activeProjectIndex === 0}
+            className="certificate-carousel-control certificate-carousel-control-left project-carousel-control"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next project"
+            onClick={() => scrollToProject(activeProjectIndex + 1)}
+            disabled={activeProjectIndex >= filteredProjects.length - 1}
+            className="certificate-carousel-control certificate-carousel-control-right project-carousel-control"
+          >
+            <ChevronRight size={20} />
+          </button>
+
+          <div className="project-carousel-dots" aria-label="Choose project">
+            {filteredProjects.map((project, index) => (
+              <button
+                key={`${project.title}-dot`}
+                type="button"
+                aria-label={`Show project ${index + 1}: ${project.title}`}
+                aria-current={activeProjectIndex === index ? 'true' : undefined}
+                onClick={() => scrollToProject(index)}
+                className={`certificate-carousel-dot ${activeProjectIndex === index ? 'is-active' : ''}`}
+              />
+            ))}
+          </div>
         </div>
 
       </div>
