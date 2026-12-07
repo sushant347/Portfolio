@@ -16,8 +16,8 @@ const certificates = [
     issuer: 'IBM SkillsBuild',
     date: 'Dec 2026',
     description:
-      'I completed this introductory course to learn the basics of artificial intelligence and how it is used in everyday applications.',
-    skills: ['Artificial Intelligence', 'AI Fundamentals'],
+      'Foundational IBM SkillsBuild course covering the main types of artificial intelligence, the technologies behind them, and how organizations use AI to solve problems across industries.',
+    skills: ['AI Fundamentals', 'AI Technologies', 'Applied AI'],
     certificate: '/certificates/exploring-artificial-intelligence-ibm-skillsbuild.pdf',
     image: exploringAiCertImg,
   },

@@ -15,11 +15,11 @@ import lipiAiImg from '../components/images/Nepali translator.png';
 const projects = [
   {
     title: 'लिपिAI (LipiAI) — Nepali Writing Studio',
-    category: 'Windows Desktop App',
-    tab: 'Desktop Apps',
+    category: 'AI / NLP Tools',
+    tab: 'AI & ML',
     description:
-      'I built LipiAI so Nepali speakers can type using a Roman keyboard and get live suggestions in Devanagari. The app includes a document editor and a spreadsheet editor, with Word and Excel import and export.',
-    tech: ['Electron', 'React', 'Django REST', 'openpyxl', 'python-docx'],
+      'Nepali writing studio with live Roman-to-Devanagari transliteration and spelling suggestions. Supports editing and exchanging Word documents and Excel spreadsheets.',
+    tech: ['NLP', 'React', 'Django REST', 'Electron', 'openpyxl'],
     github: 'https://github.com/sushant347/nepali-transliteration-excel-tool',
     hideLiveDemo: true,
     image: lipiAiImg,
@@ -127,7 +127,7 @@ const projects = [
 
 /* ─── Gallery Component ─── */
 const Gallery = () => {
-  const tabs = ['All', 'AI & ML', 'Web Apps', 'Desktop Apps', 'Games'];
+  const tabs = ['All', 'AI & ML', 'Web Apps', 'Games'];
   const [activeTab, setActiveTab] = useState('All');
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const projectViewportRef = useRef(null);
@@ -185,7 +185,7 @@ const Gallery = () => {
             className="max-w-2xl mx-auto mt-5 text-base md:text-lg leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Explore my work in web development, desktop apps, AI, and games, with source code and live demos where available.
+            Explore my work in web development, AI, and games, with source code and live demos where available.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

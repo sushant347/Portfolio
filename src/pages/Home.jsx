@@ -4,6 +4,8 @@ import { useTheme } from '../context/ThemeContext';
 import mePhoto from '../components/images/MePhotoo.webp';
 import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
 import blackWalkingVideo from '../components/images/hero_walk_black.mp4';
+import whiteWalkingOpening from '../components/images/hero_walk_white_opening.webp';
+import blackWalkingOpening from '../components/images/hero_walk_black_opening.webp';
 
 const roles = [
   'Full Stack Developer',
@@ -93,7 +95,7 @@ const createStackedAlphaRenderer = (canvas) => {
     draw(video) {
       const width = Math.floor(video.videoWidth / 2);
       const height = video.videoHeight;
-      if (!width || !height || video.readyState < 2) return;
+      if (!width || !height || video.readyState < 2) return false;
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -101,6 +103,7 @@ const createStackedAlphaRenderer = (canvas) => {
       gl.viewport(0, 0, width, height);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      return true;
     },
     dispose() {
       gl.deleteTexture(texture);
@@ -110,25 +113,140 @@ const createStackedAlphaRenderer = (canvas) => {
   };
 };
 
-const HeroPortrait = React.memo(function HeroPortrait() {
-  const { theme } = useTheme();
+const HeroWalk = ({ theme, reduceMotion }) => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
-  const rendererRef = useRef(null);
+  const [hasFrame, setHasFrame] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const isDark = theme === 'dark';
+  const showPortrait = reduceMotion || failed;
+
+  useEffect(() => {
+    if (showPortrait) return undefined;
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+
+    let renderer;
+    try {
+      renderer = createStackedAlphaRenderer(canvas);
+    } catch {
+      setFailed(true);
+      return undefined;
+    }
+
+    let active = true;
+    let frameId;
+    let lastFrameTime;
+    const hasVideoFrameCallback = typeof video.requestVideoFrameCallback === 'function';
+    const requestFrame = hasVideoFrameCallback
+      ? video.requestVideoFrameCallback.bind(video)
+      : window.requestAnimationFrame.bind(window);
+    const cancelFrame = hasVideoFrameCallback
+      ? video.cancelVideoFrameCallback.bind(video)
+      : window.cancelAnimationFrame.bind(window);
+
+    const paintFrame = () => {
+      if (video.currentTime === lastFrameTime || !renderer.draw(video)) return;
+      if (lastFrameTime === undefined) setHasFrame(true);
+      lastFrameTime = video.currentTime;
+    };
+    const stopFrames = () => {
+      if (frameId !== undefined) cancelFrame(frameId);
+      frameId = undefined;
+    };
+    const drawNextFrame = () => {
+      paintFrame();
+      frameId = requestFrame(drawNextFrame);
+    };
+    const handlePlaying = () => {
+      paintFrame();
+      if (frameId === undefined) frameId = requestFrame(drawNextFrame);
+    };
+    const handleEnded = () => {
+      stopFrames();
+      paintFrame();
+    };
+    const handleFailure = () => {
+      if (active) setFailed(true);
+    };
+
+    video.addEventListener('playing', handlePlaying);
+    video.addEventListener('ended', handleEnded);
+    video.addEventListener('error', handleFailure);
+    canvas.addEventListener('webglcontextlost', handleFailure);
+    video.muted = true;
+    video.play()?.catch(handleFailure);
+
+    return () => {
+      active = false;
+      stopFrames();
+      video.removeEventListener('playing', handlePlaying);
+      video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('error', handleFailure);
+      canvas.removeEventListener('webglcontextlost', handleFailure);
+      video.pause();
+      renderer.dispose();
+    };
+  }, [showPortrait]);
+
+  return (
+    <div className={`relative max-w-full lg:h-full${isDark ? '' : ' overflow-hidden'}`}>
+      <div aria-hidden="true" className="aspect-[908/1349] w-[210px] max-w-full sm:w-[300px] lg:h-[98%] lg:w-auto" />
+      <img
+        src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
+        alt="Sushant Gautam"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className={`hero-walk-frame select-none${showPortrait ? ' hero-walk-portrait' : ''}${hasFrame && !showPortrait ? ' opacity-0' : ''}`}
+        draggable={false}
+      />
+      {!showPortrait && (
+        <>
+          <canvas ref={canvasRef} aria-hidden="true" className={`hero-walk-frame${hasFrame ? '' : ' invisible'}`} />
+          <video
+            ref={videoRef}
+            src={isDark ? blackWalkingVideo : whiteWalkingVideo}
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            aria-hidden="true"
+            className="pointer-events-none absolute h-px w-px opacity-0"
+          />
+        </>
+      )}
+      <style>{`
+        .hero-walk-frame {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: auto;
+          max-width: none;
+          height: 100%;
+          transform: translateX(-50%);
+          pointer-events: none;
+        }
+        .hero-walk-portrait {
+          max-width: 100%;
+          height: 98%;
+          object-fit: contain;
+          object-position: bottom;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+const HeroPortrait = React.memo(function HeroPortrait() {
+  const { theme } = useTheme();
   const [reduceMotion, setReduceMotion] = useState(getPrefersReducedMotion);
-  const [videoState, setVideoState] = useState({ theme: null, status: 'idle' });
-  const videoStatus = videoState.theme === theme ? videoState.status : 'idle';
-  const videoFailed = videoStatus === 'failed';
-  const isPlaying = videoStatus === 'playing';
-  const hasStarted = isPlaying || videoStatus === 'ended';
-  const walkingVideo = theme === 'dark' ? blackWalkingVideo : whiteWalkingVideo;
 
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return undefined;
     const mq = window.matchMedia(REDUCED_MOTION_QUERY);
-    const onChange = (e) => {
-      setReduceMotion(e.matches);
-    };
+    const onChange = (event) => setReduceMotion(event.matches);
     if (mq.addEventListener) mq.addEventListener('change', onChange);
     else mq.addListener(onChange);
     return () => {
@@ -137,148 +255,7 @@ const HeroPortrait = React.memo(function HeroPortrait() {
     };
   }, []);
 
-  useEffect(() => {
-    if (reduceMotion || videoFailed) return undefined;
-    try {
-      rendererRef.current = createStackedAlphaRenderer(canvasRef.current);
-    } catch (error) {
-      console.error('Hero walking animation could not be initialized.', error);
-      setVideoState({ theme, status: 'failed' });
-      return undefined;
-    }
-    return () => {
-      if (rendererRef.current) rendererRef.current.dispose();
-      rendererRef.current = null;
-    };
-  }, [reduceMotion, videoFailed, theme]);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      if (videoRef.current) videoRef.current.pause();
-      setVideoState({ theme, status: 'idle' });
-    }
-  }, [reduceMotion, theme]);
-
-  useEffect(() => {
-    if (reduceMotion || videoFailed) return undefined;
-    const video = videoRef.current;
-    if (!video) return undefined;
-    video.muted = true;
-    video.load();
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch((error) => {
-        if (!error || error.name !== 'AbortError') {
-          console.error('Hero walking animation could not be played.', error);
-          setVideoState({ theme, status: 'failed' });
-        }
-      });
-    }
-    return () => video.pause();
-  }, [reduceMotion, videoFailed, theme]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    const renderer = rendererRef.current;
-    if (!isPlaying || !video || !renderer) return undefined;
-
-    if (video.requestVideoFrameCallback) {
-      let frameId;
-      const drawFrame = () => {
-        renderer.draw(video);
-        frameId = video.requestVideoFrameCallback(drawFrame);
-      };
-      frameId = video.requestVideoFrameCallback(drawFrame);
-      return () => {
-        if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frameId);
-      };
-    }
-
-    let animationFrame;
-    const drawFrame = () => {
-      renderer.draw(video);
-      animationFrame = window.requestAnimationFrame(drawFrame);
-    };
-    animationFrame = window.requestAnimationFrame(drawFrame);
-    return () => window.cancelAnimationFrame(animationFrame);
-  }, [isPlaying, reduceMotion, videoFailed, theme]);
-
-  return (
-    <div className={`hero-portrait-stage relative inline-block w-auto max-w-full lg:h-full${theme === 'dark' ? ' is-dark' : ''}`}>
-      <img
-        src={mePhoto}
-        alt="Sushant Gautam"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        width={908}
-        height={1349}
-        className={`relative z-10 block w-auto max-w-[210px] sm:max-w-[300px] lg:max-w-none lg:h-[98%] object-contain object-bottom select-none transition-opacity duration-500${reduceMotion || videoFailed ? ' opacity-100' : ' opacity-0'}`}
-        draggable={false}
-      />
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className={`hero-walk-canvas${hasStarted && !videoFailed ? ' is-visible' : ''}`}
-      />
-      {!reduceMotion && !videoFailed && (
-        <video
-          ref={videoRef}
-          key={theme}
-          src={walkingVideo}
-          muted
-          autoPlay
-          playsInline
-          preload="none"
-          disablePictureInPicture
-          disableRemotePlayback
-          aria-hidden="true"
-          onPlaying={() => {
-            if (rendererRef.current && videoRef.current) {
-              rendererRef.current.draw(videoRef.current);
-            }
-            setVideoState({ theme, status: 'playing' });
-          }}
-          onEnded={() => {
-            if (rendererRef.current && videoRef.current) {
-              rendererRef.current.draw(videoRef.current);
-            }
-            setVideoState({ theme, status: 'ended' });
-          }}
-          onError={(event) => {
-            console.error('Hero walking animation failed to load.', event.currentTarget.error);
-            setVideoState({ theme, status: 'failed' });
-          }}
-          className="absolute h-px w-px opacity-0 pointer-events-none"
-        />
-      )}
-      <style>{`
-        .hero-portrait-stage {
-          overflow: hidden;
-        }
-        .hero-portrait-stage.is-dark {
-          overflow: visible;
-        }
-        .hero-walk-canvas {
-          position: absolute;
-          z-index: 20;
-          bottom: 0;
-          left: 50%;
-          width: auto;
-          height: 100%;
-          opacity: 0;
-          transform: translateX(-50%);
-          pointer-events: none;
-        }
-        .hero-walk-canvas.is-visible {
-          opacity: 1;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-walk-canvas { display: none; }
-        }
-      `}</style>
-    </div>
-  );
+  return <HeroWalk key={`${theme}-${reduceMotion}`} theme={theme} reduceMotion={reduceMotion} />;
 });
 
 const Home = () => {
@@ -613,8 +590,6 @@ const Home = () => {
 
           {/* ══ RIGHT: PHOTO — order-1 on mobile so it appears at top ══ */}
           <div
-            data-aos="fade-left"
-            data-aos-delay="200"
             className="order-1 lg:order-2 w-full lg:w-[44%] flex items-end justify-center lg:justify-end pt-10 lg:pt-0 lg:h-full relative"
           >
             <HeroPortrait />
