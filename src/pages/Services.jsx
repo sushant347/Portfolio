@@ -2,8 +2,6 @@ import { useRef, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
-  Cpu,
-  DraftingCompass,
   Palette,
   Cloud,
   SearchCheck,

@@ -7,9 +7,20 @@ import supervisedMlCertImg from '../components/images/Supervised ML Certificate.
 import azureMlCertImg from '../components/images/Microsoft Azure ML Certificate.png';
 import ragAiCertImg from '../components/images/Fundamentals of AI Agents RAG Certificate.png';
 import advancedAlgorithmsCertImg from '../components/images/Advanced Learning Algorithms Certificate.png';
+import exploringAiCertImg from '../components/images/Exploring Artificial Intelligence Certificate.png';
 
 /* ─── Certificate Data ─── */
 const certificates = [
+  {
+    title: 'Exploring Artificial Intelligence',
+    issuer: 'IBM SkillsBuild',
+    date: 'Dec 2026',
+    description:
+      'I completed this introductory course to learn the basics of artificial intelligence and how it is used in everyday applications.',
+    skills: ['Artificial Intelligence', 'AI Fundamentals'],
+    certificate: '/certificates/exploring-artificial-intelligence-ibm-skillsbuild.pdf',
+    image: exploringAiCertImg,
+  },
   {
     title: 'Fundamentals of AI Agents Using RAG and LangChain',
     issuer: 'IBM · Coursera',
@@ -191,7 +202,7 @@ const Certificates = () => {
             className="max-w-2xl mx-auto mt-5 text-base md:text-lg leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
-            A growing collection of verified credentials in machine learning, generative AI, and modern AI application development. Each credential can be opened and independently verified through its issuing organization.
+            A collection of courses and credentials I’ve earned in machine learning, generative AI, and AI application development. Open any certificate to view it or follow its verification link where available.
           </p>
         </header>
 
@@ -376,6 +387,18 @@ const Certificates = () => {
             ))}
           </div>
         </div>
+
+        <p className="mt-8 text-center text-sm">
+          <a
+            href="https://github.com/sushant347/nepali-transliteration-excel-tool"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"
+            style={{ color: 'var(--accent-color)' }}
+          >
+            Explore my LipiAI project on GitHub <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </p>
 
       </div>
     </section>

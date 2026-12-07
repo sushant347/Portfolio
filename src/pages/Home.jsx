@@ -341,7 +341,6 @@ const Home = () => {
     const ACCENT = [166, 40, 74];
     const HEADING = [26, 26, 30];
     const BODY = [60, 62, 68];
-    const MUTED = [110, 114, 122];
     const RULE = [190, 194, 200];
 
     let y = 0;

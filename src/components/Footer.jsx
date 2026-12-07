@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Instagram, Mail, Phone, MessageCircle, Heart } from 'lucide-react';
+import { Github, Instagram, Mail, Phone, MessageCircle } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
