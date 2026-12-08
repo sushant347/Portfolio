@@ -15,7 +15,7 @@ import campusCmsImg from '../components/images/CMS.png';
 /* ─── Project Data ─── */
 const projects = [
   {
-    title: 'Campus Service Hub — College CMS',
+    title: 'Campus Service Hub : College CMS',
     category: 'Campus Management Platform',
     tab: 'Web Apps',
     description:
@@ -27,7 +27,7 @@ const projects = [
     imageAlt: 'Campus Service Hub admin dashboard showing complaint trends and campus activity',
   },
   {
-    title: 'लिपिAI (LipiAI) — Nepali Writing Studio',
+    title: 'लिपिAI (LipiAI) : Nepali Writing Studio',
     category: 'AI / NLP Tools',
     tab: 'AI & ML',
     description:
