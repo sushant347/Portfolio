@@ -15,6 +15,13 @@ const roles = [
 ];
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const LIGHT_WALK_SCALE = 1.28;
+
+const getLightWalkScale = (progress) => {
+  const settle = Math.max(0, Math.min(1, (progress - 0.4) / 0.45));
+  const eased = settle * settle * (3 - 2 * settle);
+  return 1 + (LIGHT_WALK_SCALE - 1) * (1 - eased);
+};
 
 const getPrefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -148,6 +155,10 @@ const HeroWalk = ({ theme, reduceMotion }) => {
 
     const paintFrame = () => {
       if (video.currentTime === lastFrameTime || !renderer.draw(video)) return;
+      if (cropWalkingFrame && Number.isFinite(video.duration)) {
+        const scale = getLightWalkScale(video.currentTime / video.duration);
+        canvas.style.setProperty('--hero-walk-scale', scale.toFixed(4));
+      }
       if (lastFrameTime === undefined) setHasFrame(true);
       lastFrameTime = video.currentTime;
     };
@@ -188,10 +199,13 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       video.pause();
       renderer.dispose();
     };
-  }, [showPortrait]);
+  }, [cropWalkingFrame, showPortrait]);
 
   return (
-    <div className={`relative max-w-full lg:h-full${isDark ? '' : ' overflow-hidden'}${cropWalkingFrame ? ' hero-walk-crop' : ''}`}>
+    <div
+      className={`relative max-w-full lg:h-full${cropWalkingFrame ? ' hero-walk-crop' : ''}`}
+      style={cropWalkingFrame ? { '--hero-walk-scale': LIGHT_WALK_SCALE } : undefined}
+    >
       <div aria-hidden="true" className="aspect-[908/1349] w-[210px] max-w-full sm:w-[300px] lg:h-[98%] lg:w-auto" />
       <img
         src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
@@ -229,9 +243,23 @@ const HeroWalk = ({ theme, reduceMotion }) => {
           transform: translateX(-50%);
           pointer-events: none;
         }
+        .hero-walk-crop {
+          --hero-walk-bottom-inset: 0px;
+          clip-path: inset(0 -100vw var(--hero-walk-bottom-inset));
+        }
         .hero-walk-crop .hero-walk-frame {
-          transform: translateX(-50%) scale(1.16);
+          bottom: var(--hero-walk-bottom-inset);
+          height: calc(100% - var(--hero-walk-bottom-inset));
+          max-width: calc(100% + 3rem);
+          object-fit: contain;
+          object-position: center bottom;
+          transform: translateX(-50%) scale(var(--hero-walk-scale));
           transform-origin: top center;
+        }
+        @media (min-width: 1024px) {
+          .hero-walk-crop {
+            --hero-walk-bottom-inset: 5rem;
+          }
         }
         .hero-walk-portrait {
           max-width: 100%;
