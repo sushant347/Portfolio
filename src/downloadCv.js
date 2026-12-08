@@ -1,62 +1,5 @@
 import { jsPDF } from 'jspdf';
 
-const projects = [
-  {
-    title: 'LipiAI - Nepali Writing Studio',
-    date: '2026',
-    stack: 'Python, Django REST Framework, React, Electron, python-docx, openpyxl',
-    description: 'Built live Roman-to-Devanagari transliteration with selectable spelling suggestions. Added document and spreadsheet editors with Word (.docx) and Excel (.xlsx) import and export.',
-    github: 'https://github.com/sushant347/nepali-transliteration-excel-tool',
-  },
-  {
-    title: 'CIIS - Cybercrime Investigation Intelligence System',
-    date: '2026',
-    stack: 'Python, Django REST Framework, React, PaddleOCR',
-    description: 'Built a forensic pipeline that extracts entities from screenshots, chat exports, and receipts. Generated case timelines and risk scores traceable to source evidence.',
-    github: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System',
-  },
-  {
-    title: 'CineMatch - Movie Recommendation System',
-    date: '2026',
-    stack: 'Python, Django REST Framework, React, PostgreSQL, scikit-learn',
-    description: 'Combined collaborative filtering and text similarity to rank films. Served personalized results through REST APIs and evaluated ranking quality against baseline recommenders.',
-    github: 'https://github.com/sushant347/CineMatch',
-  },
-  {
-    title: 'ElectroNest - E-Commerce Platform',
-    date: '2025-2026',
-    stack: 'Django REST Framework, React, PostgreSQL, Stripe',
-    description: 'Built product search, cart, checkout, and order tracking. Integrated Stripe payments and added demand forecasting to support inventory decisions.',
-    github: 'https://github.com/sushant347/ElectroNest',
-    demo: 'https://electro-nest.vercel.app/',
-  },
-  {
-    title: 'Nepali News Summarizer',
-    date: '2025',
-    stack: 'Python, Django REST Framework, React, PostgreSQL, NLP',
-    description: 'Aggregated Nepali news into a single dashboard and used NLP to generate summaries, analyze sentiment, and surface topic trends.',
-    github: 'https://github.com/sushant347/Nepali-News-Summarizer',
-  },
-];
-
-const certifications = [
-  {
-    title: 'Advanced Learning Algorithms',
-    issuer: 'DeepLearning.AI and Stanford Online, 2026',
-    url: 'https://coursera.org/verify/YZBDKDV5VOGO',
-  },
-  {
-    title: 'Create Machine Learning Models in Microsoft Azure',
-    issuer: 'Microsoft, 2026',
-    url: 'https://coursera.org/verify/TVKJSA0LOQF7',
-  },
-  {
-    title: 'Fundamentals of AI Agents Using RAG and LangChain',
-    issuer: 'IBM, 2026',
-    url: 'https://coursera.org/verify/47HM8XRRY4FK',
-  },
-];
-
 export function downloadCv() {
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
   doc.setProperties({
@@ -65,115 +8,246 @@ export function downloadCv() {
     subject: 'Software engineering and applied machine learning',
   });
 
-  const left = 16;
-  const right = doc.internal.pageSize.getWidth() - left;
-  const width = right - left;
-  const ink = '#172538';
-  const body = '#283646';
-  const muted = '#485564';
-  const accent = '#195579';
-  let y = 20;
+  /* ── Layout constants ── */
+  const PAGE_W = 210;
+  const PAGE_H = 297;
+  const LEFT = 14;
+  const RIGHT = 14;
+  const CONTENT_W = PAGE_W - LEFT - RIGHT;
+  const LINE = 4.2;
 
-  const style = (size, color = body, weight = 'normal') => {
-    doc.setFont('helvetica', weight);
-    doc.setFontSize(size);
-    doc.setTextColor(color);
-  };
+  /* Original navy and burgundy palette */
+  const NAVY = [38, 44, 56];
+  const ACCENT = [166, 40, 74];
+  const HEADING = [26, 26, 30];
+  const BODY = [60, 62, 68];
+  const RULE = [190, 194, 200];
 
-  const paragraph = (value) => {
-    const size = 10.6;
-    style(size);
-    const lines = doc.splitTextToSize(value, width);
-    doc.text(lines, left, y, { lineHeightFactor: 1.25 });
-    y += lines.length * size * 0.3528 * 1.25;
-  };
+  let y = 0;
 
-  const heading = (value) => {
-    style(11, ink, 'bold');
-    doc.text(value, left, y);
-    doc.setDrawColor('#c7d1da');
-    doc.setLineWidth(0.2);
-    doc.line(left, y + 1.5, right, y + 1.5);
-    y += 6.4;
-  };
+  const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
+  const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
+  const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
 
-  style(27, ink, 'bold');
-  doc.text('Sushant Gautam', left, y);
-  y += 6.4;
-  style(11, accent, 'bold');
-  doc.text('Computer Engineering Student | Software Engineering & Applied ML', left, y);
-  y += 5.4;
-
-  const contacts = [
-    ['Lalitpur, Nepal'],
-    ['+977 9869465432', 'tel:+9779869465432'],
-    ['sushantgautam98677@gmail.com', 'mailto:sushantgautam98677@gmail.com'],
-    ['GitHub', 'https://github.com/sushant347'],
-    ['Portfolio', 'https://www.sushantgautam347.com.np/'],
-  ];
-  let x = left;
-  contacts.forEach(([label, url], index) => {
-    if (index > 0) {
-      style(9.3, muted);
-      doc.text(' | ', x, y);
-      x += doc.getTextWidth(' | ');
+  const ensureSpace = (needed = 10) => {
+    if (y + needed > PAGE_H - 14) {
+      doc.addPage();
+      y = 18;
     }
-    style(9.3, url ? accent : muted);
-    if (url) doc.textWithLink(label, x, y, { url });
-    else doc.text(label, x, y);
-    x += doc.getTextWidth(label);
-  });
+  };
+
+  /* ── Header band ── */
+  const addHeader = () => {
+    setFill(NAVY);
+    doc.rect(0, 0, PAGE_W, 26, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(25);
+    const first = 'SUSHANT';
+    const last = ' GAUTAM';
+    doc.setTextColor(255, 255, 255);
+    doc.text(first, LEFT, 17.5);
+    const firstW = doc.getTextWidth(first);
+    setText(ACCENT);
+    doc.text(last, LEFT + firstW, 17.5);
+
+    /* contact strip */
+    setFill(NAVY);
+    doc.rect(0, 28.5, PAGE_W, 8, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.4);
+    doc.setTextColor(255, 255, 255);
+    const contacts = [
+      { text: 'Lalitpur, Nepal' },
+      { text: '+977 9869465432', url: 'tel:+9779869465432' },
+      { text: 'sushantgautam98677@gmail.com', url: 'mailto:sushantgautam98677@gmail.com' },
+      { text: 'github.com/sushant347', url: 'https://github.com/sushant347' },
+      { text: 'sushantgautam347.com.np', url: 'https://www.sushantgautam347.com.np/' },
+    ];
+    const SEPARATOR = '  |  ';
+    const separatorW = doc.getTextWidth(SEPARATOR);
+    let cx = LEFT;
+    contacts.forEach((contact, i) => {
+      const w = doc.getTextWidth(contact.text);
+      doc.text(contact.text, cx, 34);
+      if (contact.url) {
+        doc.link(cx, 30.4, w, 5, { url: contact.url });
+      }
+      cx += w;
+      if (i < contacts.length - 1) {
+        doc.text(SEPARATOR, cx, 34);
+        cx += separatorW;
+      }
+    });
+
+    y = 43.5;
+  };
+
+  /* ── Section heading with rule ── */
+  /* blank line between the end of one section and the next heading */
+  const SECTION_GAP = 5;
+  let isFirstHeading = true;
+  const addHeading = (title) => {
+    if (!isFirstHeading) y += SECTION_GAP;
+    isFirstHeading = false;
+    ensureSpace(24);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(13.5);
+    setText(HEADING);
+    doc.text(title, LEFT, y);
+    y += 1.8;
+    setDraw(RULE);
+    doc.setLineWidth(0.3);
+    doc.line(LEFT, y, PAGE_W - RIGHT, y);
+    y += 5.4;
+  };
+
+  const addParagraph = (text) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.6);
+    setText(BODY);
+    const lines = doc.splitTextToSize(text, CONTENT_W);
+    ensureSpace(lines.length * LINE + 2);
+    doc.text(lines, LEFT, y);
+    y += lines.length * LINE + 2;
+  };
+
+  /* ── Entry title (left) + date (right), like the job rows ── */
+  const addEntry = (title, date) => {
+    ensureSpace(12);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    setText(HEADING);
+    doc.text(title, LEFT, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    setText(BODY);
+    doc.text(date, PAGE_W - RIGHT, y, { align: 'right' });
+    y += 4.4;
+  };
+
+  /* ── Sub-line under an entry (org / stack) ── */
+  const addSubline = (text) => {
+    ensureSpace(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.2);
+    setText(BODY);
+    doc.text(text, LEFT, y);
+    y += 4.6;
+  };
+
+  const addBullet = (text) => {
+    const indent = 4.4;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.4);
+    setText(BODY);
+    const lines = doc.splitTextToSize(text, CONTENT_W - indent);
+    ensureSpace(lines.length * LINE + 1.2);
+    setFill(BODY);
+    doc.circle(LEFT + 1.3, y - 1.1, 0.55, 'F');
+    doc.text(lines, LEFT + indent, y);
+    y += lines.length * LINE + 1.2;
+  };
+
+  /* ── Two-column bullet grid (skills) ── */
+  const addBulletColumns = (items) => {
+    const colGap = 8;
+    const colW = (CONTENT_W - colGap) / 2;
+    const half = Math.ceil(items.length / 2);
+    const cols = [items.slice(0, half), items.slice(half)];
+    const rows = Math.max(cols[0].length, cols[1].length);
+    ensureSpace(rows * 5.2 + 2);
+    const startY = y;
+    cols.forEach((col, ci) => {
+      const x = LEFT + ci * (colW + colGap);
+      let cy = startY;
+      col.forEach((item) => {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.4);
+        setText(BODY);
+        const lines = doc.splitTextToSize(item, colW - 4.4);
+        setFill(BODY);
+        doc.circle(x + 1.3, cy - 1.1, 0.55, 'F');
+        doc.text(lines, x + 4.4, cy);
+        cy += lines.length * LINE + 1.2;
+      });
+      y = Math.max(y, cy);
+    });
+    y += 1.5;
+  };
+
+  const addLinks = (links) => {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.8);
+    ensureSpace(LINE + 2);
+
+    let x = LEFT + 4.4;
+    links.forEach(({ label, url }, i) => {
+      setText(ACCENT);
+      doc.textWithLink(label, x, y, { url });
+      x += doc.getTextWidth(label);
+      if (i < links.length - 1) {
+        doc.text('   |   ', x, y);
+        x += doc.getTextWidth('   |   ');
+      }
+    });
+    y += LINE + 1.5;
+  };
+
+  addHeader();
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  setText(ACCENT);
+  doc.text('Full Stack Developer  |  Applied Machine Learning  |  Computer Engineering Student', LEFT, y);
   y += 9;
 
-  heading('Profile');
-  paragraph('Computer engineering student who builds full-stack applications with Python, Django, React, and PostgreSQL. Project work spans Nepali text processing, recommendation systems, and document and spreadsheet tooling.');
-  y += 5;
+  addHeading('Professional Summary');
+  addParagraph(
+    'Computer engineering student building full-stack applications with Python, Django, React, and PostgreSQL. Project work includes Nepali language tools, evidence processing, and recommendation systems.'
+  );
 
-  heading('Technical Skills');
-  paragraph('Python, JavaScript, SQL | React, Django, Django REST Framework, HTML, CSS');
-  paragraph('PostgreSQL, scikit-learn, NLP, Azure Machine Learning | Git, Electron');
-  y += 5;
+  addHeading('Technical Skills');
+  addBulletColumns([
+    'Python, JavaScript, SQL',
+    'React, HTML, CSS',
+    'Django REST Framework, REST APIs',
+    'PostgreSQL',
+    'NLP, scikit-learn, model evaluation',
+    'Git, Electron',
+  ]);
 
-  heading('Selected Projects');
-  projects.forEach(({ title, date, stack, description, github, demo }) => {
-    style(10.5, ink, 'bold');
-    doc.text(title, left, y);
-    style(9.3, muted);
-    doc.text(date, right, y, { align: 'right' });
-    y += 4.3;
-    style(9.2, muted);
-    doc.text(stack, left, y);
-    style(9.2, accent);
-    let linkRight = right;
-    if (demo) {
-      const demoWidth = doc.getTextWidth('Live demo');
-      doc.textWithLink('Live demo', linkRight - demoWidth, y, { url: demo });
-      linkRight -= demoWidth + 4;
-    }
-    doc.textWithLink('GitHub', linkRight - doc.getTextWidth('GitHub'), y, { url: github });
-    y += 4.6;
-    paragraph(description);
-    y += 4.8;
-  });
+  addHeading('Selected Projects');
 
-  heading('Education');
-  style(10.5, ink, 'bold');
-  doc.text('B.E. in Computer Engineering', left, y);
-  style(9.3, muted);
-  doc.text('2023-2027 (expected)', right, y, { align: 'right' });
-  y += 4.5;
-  paragraph('Himalaya Engineering College, Lalitpur, Nepal');
-  paragraph('Relevant coursework includes data structures, algorithms, databases, and operating systems.');
-  y += 5;
+  addEntry('LipiAI - Nepali Writing Studio', '2026');
+  addSubline('Python, Django REST Framework, React, Electron');
+  addBullet('Implemented live Roman-to-Devanagari transliteration with selectable spelling suggestions.');
+  addBullet('Built document and spreadsheet editors with Word (.docx) and Excel (.xlsx) import and export.');
+  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/nepali-transliteration-excel-tool' }]);
 
-  heading('Selected Certifications');
-  certifications.forEach(({ title, issuer, url }) => {
-    style(9.8, accent);
-    doc.textWithLink(title, left, y, { url });
-    style(9.3, muted);
-    doc.text(issuer, right, y, { align: 'right' });
-    y += 5.4;
-  });
+  addEntry('CIIS - Cybercrime Investigation Intelligence System', '2026');
+  addSubline('Python, Django REST Framework, React, PaddleOCR');
+  addBullet('Built a pipeline that extracts entities from screenshots, chat exports, and receipts using OCR.');
+  addBullet('Generated case timelines and risk scores with references to the underlying evidence.');
+  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System' }]);
+
+  addEntry('CineMatch - Movie Recommendation System', '2026');
+  addSubline('Python, Django REST Framework, React, PostgreSQL, scikit-learn');
+  addBullet('Combined collaborative filtering and text similarity to rank movie recommendations.');
+  addBullet('Served personalized rankings through REST APIs and evaluated them against baseline recommenders.');
+  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/CineMatch' }]);
+
+  addHeading('Education');
+  addEntry('B.E. in Computer Engineering', '2023-2027 (expected)');
+  addSubline('Himalaya Engineering College, Lalitpur, Nepal');
+
+  addHeading('Selected Certifications');
+  addBullet('Advanced Learning Algorithms | DeepLearning.AI and Stanford Online, 2026');
+  addBullet('Fundamentals of AI Agents Using RAG and LangChain | IBM, 2026');
+  addLinks([
+    { label: 'Verify Advanced Learning Algorithms', url: 'https://coursera.org/verify/YZBDKDV5VOGO' },
+    { label: 'Verify AI Agents', url: 'https://coursera.org/verify/47HM8XRRY4FK' },
+  ]);
 
   doc.save('Sushant_Gautam_CV.pdf');
 }
