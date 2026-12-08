@@ -204,7 +204,7 @@ export function downloadCv() {
 
   addHeading('Professional Summary');
   addParagraph(
-    'Computer engineering student building full-stack applications with Python, Django, React, and PostgreSQL. Project work includes Nepali language tools, evidence processing, and recommendation systems.'
+    'Computer engineering student and full-stack developer focused on applied machine learning and Nepali-language software. Builds React interfaces and Python/Django APIs, with work ranging from live Nepali transliteration in documents and spreadsheets to hybrid movie recommendations and forensic reports that trace findings back to source evidence.'
   );
 
   addHeading('Technical Skills');
