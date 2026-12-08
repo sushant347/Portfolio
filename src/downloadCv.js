@@ -127,12 +127,13 @@ export function downloadCv() {
   };
 
   /* ── Sub-line under an entry (org / stack) ── */
-  const addSubline = (text) => {
+  const addSubline = (text, links = []) => {
     ensureSpace(8);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.2);
     setText(BODY);
     doc.text(text, LEFT, y);
+    if (links.length) drawLinks(links, true);
     y += 4.6;
   };
 
@@ -176,22 +177,23 @@ export function downloadCv() {
     y += 1.5;
   };
 
-  const addLinks = (links) => {
+  const drawLinks = (links, rightAligned = false) => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.8);
-    ensureSpace(LINE + 2);
+    setText(ACCENT);
 
-    let x = LEFT + 4.4;
+    const separator = '   |   ';
+    const width = links.reduce((sum, { label }) => sum + doc.getTextWidth(label), 0)
+      + (links.length - 1) * doc.getTextWidth(separator);
+    let x = rightAligned ? PAGE_W - RIGHT - width : LEFT + 4.4;
     links.forEach(({ label, url }, i) => {
-      setText(ACCENT);
       doc.textWithLink(label, x, y, { url });
       x += doc.getTextWidth(label);
       if (i < links.length - 1) {
-        doc.text('   |   ', x, y);
-        x += doc.getTextWidth('   |   ');
+        doc.text(separator, x, y);
+        x += doc.getTextWidth(separator);
       }
     });
-    y += LINE + 1.5;
   };
 
   addHeader();
@@ -220,31 +222,44 @@ export function downloadCv() {
   addHeading('Selected Projects');
 
   addEntry('LipiAI - Nepali Writing Studio', '2026');
-  addSubline('Python, Django REST Framework, React, Electron');
+  addSubline('Python, Django REST Framework, React, Electron', [
+    { label: 'GitHub', url: 'https://github.com/sushant347/nepali-transliteration-excel-tool' },
+  ]);
   addBullet('Implemented live Roman-to-Devanagari transliteration with selectable spelling suggestions.');
   addBullet('Built document and spreadsheet editors with Word (.docx) and Excel (.xlsx) import and export.');
-  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/nepali-transliteration-excel-tool' }]);
+  y += 2;
 
   addEntry('Campus Service Hub - College CMS', '2026');
-  addSubline('React, Bootstrap, FastAPI, SQLAlchemy, MySQL');
+  addSubline('React, Bootstrap, FastAPI, SQLAlchemy, MySQL', [
+    { label: 'GitHub', url: 'https://github.com/sushant347/Crimson-College-CMS' },
+  ]);
   addBullet('Developed a role-based campus portal for academics, complaints, events, and notices.');
   addBullet('Built admin tools to preview menus by role, publish drafts, and restore earlier releases.');
-  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/Crimson-College-CMS' }]);
+  y += 2;
 
   addEntry('CIIS - Cybercrime Investigation Intelligence System', '2026');
-  addSubline('Python, Django REST Framework, React, PaddleOCR');
+  addSubline('Python, Django REST Framework, React, PaddleOCR', [
+    { label: 'GitHub', url: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System' },
+  ]);
   addBullet('Built a pipeline that extracts entities from screenshots, chat exports, and receipts using OCR.');
   addBullet('Generated case timelines and risk scores with references to the underlying evidence.');
-  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System' }]);
+  y += 2;
+
+  addEntry('CineMatch - Movie Recommendation System', '2026');
+  addSubline('Python, Django REST Framework, React, scikit-learn', [
+    { label: 'GitHub', url: 'https://github.com/sushant347/CineMatch' },
+  ]);
+  addBullet('Combined collaborative filtering with TF-IDF content matching to rank personalized movie recommendations.');
+  addBullet('Built a Django REST API and React interface that show why a movie was recommended.');
+  y += 2;
 
   addEntry('ElectroNest - Electronics E-Commerce', '2025-2026');
-  addSubline('React, Django REST Framework, PostgreSQL, Stripe');
-  addBullet('Built product search, cart, and order tracking for a full-stack electronics store.');
-  addBullet('Integrated Stripe checkout and added demand forecasting for inventory planning.');
-  addLinks([
+  addSubline('React, Django REST Framework, PostgreSQL, Stripe', [
     { label: 'GitHub', url: 'https://github.com/sushant347/ElectroNest' },
     { label: 'Live Demo', url: 'https://electro-nest.vercel.app/' },
   ]);
+  addBullet('Built product search, cart, and order tracking for a full-stack electronics store.');
+  addBullet('Integrated Stripe checkout and added demand forecasting for inventory planning.');
 
   addHeading('Education');
   addEntry('B.E. in Computer Engineering', '2023-2027 (expected)');
@@ -254,7 +269,8 @@ export function downloadCv() {
   addBullet('Create Machine Learning Models in Microsoft Azure | Microsoft, 2026');
   addBullet('Fundamentals of AI Agents Using RAG and LangChain | IBM, 2026');
   addBullet('Advanced Learning Algorithms | DeepLearning.AI and Stanford Online, 2026');
-  addLinks([
+  ensureSpace(LINE + 2);
+  drawLinks([
     { label: 'Verify Microsoft', url: 'https://coursera.org/verify/TVKJSA0LOQF7' },
     { label: 'Verify IBM', url: 'https://coursera.org/verify/47HM8XRRY4FK' },
     { label: 'Verify Advanced Learning Algorithms', url: 'https://coursera.org/verify/YZBDKDV5VOGO' },
