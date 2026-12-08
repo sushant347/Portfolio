@@ -101,9 +101,39 @@ p {
   scroll-margin-top: 80px;
 }
 
-.project-carousel-control,
-.project-carousel-dots {
+.project-carousel-viewport {
+  display: flex;
+  gap: 24px;
+  margin-inline: 3.25rem;
+  padding-block: 0 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.project-carousel-viewport::-webkit-scrollbar {
   display: none;
+}
+
+.project-carousel-viewport:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+.project-carousel-card {
+  flex: 0 0 calc(50% - 12px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.project-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .certificate-carousel {
@@ -219,37 +249,11 @@ p {
 
 @media (max-width: 640px) {
   .project-carousel-viewport {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    width: 100%;
-    gap: 0;
-  }
-
-  .project-carousel-viewport::-webkit-scrollbar {
-    display: none;
+    margin-inline: 0;
   }
 
   .project-carousel-card {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 100%;
-    scroll-snap-align: start;
-  }
-
-  .project-carousel-control {
-    display: inline-flex;
-  }
-
-  .project-carousel-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
+    flex-basis: 100%;
   }
 
   .certificate-carousel {

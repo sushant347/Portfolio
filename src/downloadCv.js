@@ -237,16 +237,27 @@ export function downloadCv() {
   addBullet('Served personalized rankings through REST APIs and evaluated them against baseline recommenders.');
   addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/CineMatch' }]);
 
+  addEntry('ElectroNest - Electronics E-Commerce', '2025-2026');
+  addSubline('React, Django REST Framework, PostgreSQL, Stripe');
+  addBullet('Built product search, cart, and order tracking for a full-stack electronics store.');
+  addBullet('Integrated Stripe checkout and added demand forecasting for inventory planning.');
+  addLinks([
+    { label: 'GitHub', url: 'https://github.com/sushant347/ElectroNest' },
+    { label: 'Live Demo', url: 'https://electro-nest.vercel.app/' },
+  ]);
+
   addHeading('Education');
   addEntry('B.E. in Computer Engineering', '2023-2027 (expected)');
   addSubline('Himalaya Engineering College, Lalitpur, Nepal');
 
   addHeading('Selected Certifications');
-  addBullet('Advanced Learning Algorithms | DeepLearning.AI and Stanford Online, 2026');
+  addBullet('Create Machine Learning Models in Microsoft Azure | Microsoft, 2026');
   addBullet('Fundamentals of AI Agents Using RAG and LangChain | IBM, 2026');
+  addBullet('Advanced Learning Algorithms | DeepLearning.AI and Stanford Online, 2026');
   addLinks([
+    { label: 'Verify Microsoft', url: 'https://coursera.org/verify/TVKJSA0LOQF7' },
+    { label: 'Verify IBM', url: 'https://coursera.org/verify/47HM8XRRY4FK' },
     { label: 'Verify Advanced Learning Algorithms', url: 'https://coursera.org/verify/YZBDKDV5VOGO' },
-    { label: 'Verify AI Agents', url: 'https://coursera.org/verify/47HM8XRRY4FK' },
   ]);
 
   doc.save('Sushant_Gautam_CV.pdf');
