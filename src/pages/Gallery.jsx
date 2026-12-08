@@ -10,9 +10,22 @@ import nepaliNewsImg from '../components/images/Nepali News.png';
 import kharchiImg from '../components/images/Kharchi.png';
 import cybercrimeImg from '../components/images/Cybercrime.png';
 import lipiAiImg from '../components/images/Nepali translator.png';
+import campusCmsImg from '../components/images/CMS.png';
 
 /* ─── Project Data ─── */
 const projects = [
+  {
+    title: 'Campus Service Hub — College CMS',
+    category: 'Campus Management Platform',
+    tab: 'Web Apps',
+    description:
+      'Role-based campus portal for academics, complaints, events, and notices. Administrators can track campus activity, preview menus by role, and publish or restore changes to branding and features.',
+    tech: ['React', 'Bootstrap', 'Chart.js', 'FastAPI', 'SQLAlchemy', 'MySQL'],
+    github: 'https://github.com/sushant347/Crimson-College-CMS',
+    frontend: 'https://github.com/sushant347/Crimson-College-CMS/tree/main/frontend',
+    image: campusCmsImg,
+    imageAlt: 'Campus Service Hub admin dashboard showing complaint trends and campus activity',
+  },
   {
     title: 'लिपिAI (LipiAI) — Nepali Writing Studio',
     category: 'AI / NLP Tools',
@@ -21,7 +34,6 @@ const projects = [
       'Nepali writing studio with live Roman-to-Devanagari transliteration and spelling suggestions. Supports editing and exchanging Word documents and Excel spreadsheets.',
     tech: ['NLP', 'React', 'Django REST', 'Electron', 'openpyxl'],
     github: 'https://github.com/sushant347/nepali-transliteration-excel-tool',
-    hideLiveDemo: true,
     image: lipiAiImg,
   },
   {
@@ -32,7 +44,6 @@ const projects = [
       'Forensic platform that turns screenshots, chat exports, and receipts into an evidence-backed investigation report — OCR and entity extraction, threat scoring, relationship correlation, attack timelines, and suspect ranking. Every score is deterministic, justified in writing, and traceable back to its source evidence.',
     tech: ['React', 'Django REST', 'PaddleOCR', 'Python', 'Graph Correlation'],
     github: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System',
-    hideLiveDemo: true,
     image: cybercrimeImg,
   },
   {
@@ -43,7 +54,6 @@ const projects = [
       'Full-stack movie recommendation platform using collaborative filtering, TF-IDF content matching, and popularity-based ranking with explainable results.',
     tech: ['React', 'Django', 'PostgreSQL', 'NLP', 'ALS'],
     github: 'https://github.com/sushant347/CineMatch',
-    hideLiveDemo: true,
     image: cinematchImg,
   },
   {
@@ -65,7 +75,6 @@ const projects = [
       'CineScope Intelligence analyzes movie reviews and returns sentiment insights with confidence scores, explainability output, and aspect-level analysis.',
     tech: ['React', 'Django', 'PostgreSQL', 'BERT NLP', 'Logistic Regression', 'SVM', 'VADER'],
     github: 'https://github.com/sushant347/CineScope-Intelligence',
-    hideLiveDemo: true,
     image: cinescopeImg,
   },
   {
@@ -76,7 +85,6 @@ const projects = [
       'AI-powered Nepali news dashboard that aggregates sources, generates concise Nepali summaries, analyzes sentiment, tracks trends, and serves results via API.',
     tech: ['React', 'Django REST', 'PostgreSQL', 'NLP', 'Sentiment Analysis'],
     github: 'https://github.com/sushant347/Nepali-News-Summarizer',
-    hideLiveDemo: true,
     image: nepaliNewsImg,
   },
   {
@@ -87,7 +95,6 @@ const projects = [
       'AI-powered personal finance application that classifies expenses using NLP, forecasts spending trends, and provides practical savings insights.',
     tech: ['React', 'Django', 'Scikit-learn', 'NLP', 'PostgreSQL'],
     github: 'https://github.com/sushant347/Smart-Expense-Analyzer-with-ML-NLP-Django-React-',
-    hideLiveDemo: true,
     image: kharchiImg,
   },
   {
@@ -109,7 +116,6 @@ const projects = [
       'Arcade-style space shooter rebuilt with Python and Pygame, featuring wave progression, live score tracking, and fluid movement controls.',
     tech: ['Python', 'Pygame'],
     github: 'https://github.com/sushant347/Space-Invadar-Game',
-    hideLiveDemo: true,
     image: spaceInvaderImg,
   },
   {
@@ -120,7 +126,6 @@ const projects = [
       'Classic Snake game with responsive keyboard controls, collision logic, progressive difficulty, and persistent high-score tracking.',
     tech: ['Python', 'Pygame'],
     github: 'https://github.com/sushant347/Snake-Game',
-    hideLiveDemo: true,
     image: snakeGameImg,
   },
 ];
@@ -260,7 +265,7 @@ const Gallery = () => {
                 <div className="relative overflow-hidden h-44 sm:h-48 shrink-0">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.imageAlt || project.title}
                     loading="lazy"
                     decoding="async"
                     width={1280}
@@ -310,15 +315,15 @@ const Gallery = () => {
 
                   {/* Action buttons */}
                   <div className="flex flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
-                    {!project.hideLiveDemo && (
+                    {(project.frontend || project.live) && (
                       <a
-                        href={project.live}
+                        href={project.frontend || project.live}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="relative z-10 flex-1 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
                         style={{ background: 'var(--accent-color)' }}
                       >
-                        <ExternalLink size={15} /> Live Demo
+                        <ExternalLink size={15} /> {project.frontend ? 'Frontend source' : 'Live Demo'}
                       </a>
                     )}
                     <a
@@ -326,7 +331,7 @@ const Gallery = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`relative z-10 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.03] ${
-                        project.hideLiveDemo ? 'w-full' : 'flex-1'
+                        project.frontend || project.live ? 'flex-1' : 'w-full'
                       }`}
                       style={{
                         background: 'var(--bg-tertiary)',

@@ -225,17 +225,17 @@ export function downloadCv() {
   addBullet('Built document and spreadsheet editors with Word (.docx) and Excel (.xlsx) import and export.');
   addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/nepali-transliteration-excel-tool' }]);
 
+  addEntry('Campus Service Hub - College CMS', '2026');
+  addSubline('React, Bootstrap, FastAPI, SQLAlchemy, MySQL');
+  addBullet('Developed a role-based campus portal for academics, complaints, events, and notices.');
+  addBullet('Built admin tools to preview menus by role, publish drafts, and restore earlier releases.');
+  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/Crimson-College-CMS' }]);
+
   addEntry('CIIS - Cybercrime Investigation Intelligence System', '2026');
   addSubline('Python, Django REST Framework, React, PaddleOCR');
   addBullet('Built a pipeline that extracts entities from screenshots, chat exports, and receipts using OCR.');
   addBullet('Generated case timelines and risk scores with references to the underlying evidence.');
   addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System' }]);
-
-  addEntry('CineMatch - Movie Recommendation System', '2026');
-  addSubline('Python, Django REST Framework, React, PostgreSQL, scikit-learn');
-  addBullet('Combined collaborative filtering and text similarity to rank movie recommendations.');
-  addBullet('Served personalized rankings through REST APIs and evaluated them against baseline recommenders.');
-  addLinks([{ label: 'GitHub', url: 'https://github.com/sushant347/CineMatch' }]);
 
   addEntry('ElectroNest - Electronics E-Commerce', '2025-2026');
   addSubline('React, Django REST Framework, PostgreSQL, Stripe');
