@@ -120,6 +120,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
   const [failed, setFailed] = useState(false);
   const isDark = theme === 'dark';
   const showPortrait = reduceMotion || failed;
+  const cropWalkingFrame = !isDark && !showPortrait;
 
   useEffect(() => {
     if (showPortrait) return undefined;
@@ -190,7 +191,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
   }, [showPortrait]);
 
   return (
-    <div className={`relative max-w-full lg:h-full${isDark ? '' : ' overflow-hidden'}`}>
+    <div className={`relative max-w-full lg:h-full${isDark ? '' : ' overflow-hidden'}${cropWalkingFrame ? ' hero-walk-crop' : ''}`}>
       <div aria-hidden="true" className="aspect-[908/1349] w-[210px] max-w-full sm:w-[300px] lg:h-[98%] lg:w-auto" />
       <img
         src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
@@ -227,6 +228,10 @@ const HeroWalk = ({ theme, reduceMotion }) => {
           height: 100%;
           transform: translateX(-50%);
           pointer-events: none;
+        }
+        .hero-walk-crop .hero-walk-frame {
+          transform: translateX(-50%) scale(1.16);
+          transform-origin: top center;
         }
         .hero-walk-portrait {
           max-width: 100%;
