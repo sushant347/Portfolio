@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { contactEmail, contactEmailLink } from './contactDetails';
 
 export function downloadCv() {
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true, putOnlyUsedFonts: true });
@@ -60,7 +61,7 @@ export function downloadCv() {
     const contacts = [
       { text: 'Lalitpur, Nepal' },
       { text: '+977 9869465432', url: 'tel:+9779869465432' },
-      { text: 'sushantgautam98677@gmail.com', url: 'mailto:sushantgautam98677@gmail.com' },
+      { text: contactEmail, url: contactEmailLink },
       { text: 'github.com/sushant347', url: 'https://github.com/sushant347' },
       { text: 'sushantgautam347.com.np', url: 'https://www.sushantgautam347.com.np/' },
     ];

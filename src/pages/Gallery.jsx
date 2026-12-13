@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Github } from 'lucide-react';
+import FeaturedProject from '../components/FeaturedProject';
 import urbanwaveImg from '../components/images/Urbanwave.png';
 import electronestImg from '../components/images/Electronest.png';
 import spaceInvaderImg from '../components/images/space Invader.png';
@@ -13,39 +14,65 @@ import lipiAiImg from '../components/images/Nepali translator.png';
 import campusCmsImg from '../components/images/CMS.png';
 
 /* ─── Project Data ─── */
-const projects = [
+const featuredProjects = [
   {
-    title: 'Campus Service Hub : College CMS',
-    category: 'Campus Management Platform',
-    tab: 'Web Apps',
-    description:
-      'Role-based campus portal for academics, complaints, events, and notices. Administrators can track campus activity, preview menus by role, and publish or restore changes to branding and features.',
+    tech: ['React', 'Django REST', 'Electron', 'python-docx', 'openpyxl'],
+    github: 'https://github.com/sushant347/nepali-transliteration-excel-tool',
+    image: lipiAiImg,
+    imageAlt: 'LipiAI spreadsheet editor showing Nepali text in cells',
+    caseStudy: {
+      name: 'LipiAI',
+      status: 'Independent project · Windows desktop build',
+      summary: 'Type Nepali in Roman script, pick a Devanagari suggestion, and keep editing in Word and Excel workflows.',
+      evidence: 'https://github.com/sushant347/nepali-transliteration-excel-tool#readme',
+      evidenceLabel: 'Verification and file-format limits',
+      sections: [
+        ['My contribution', 'I built the React document and spreadsheet editors, Django file APIs, and Electron startup flow for the local desktop application.'],
+        ['Engineering decision', 'I separated sound-based transliteration from English dictionary lookup. A local lexicon offers alternative spellings and keeps processing on the device.'],
+        ['Testing and limits', 'API and editor tests cover known inputs and file operations. A packaged Windows smoke test checked startup. A broader Nepali text benchmark and fluent-speaker review are still open. Excel import reads the first worksheet, and Word import supports a subset of formatting.'],
+      ],
+    },
+  },
+  {
     tech: ['React', 'Bootstrap', 'Chart.js', 'FastAPI', 'SQLAlchemy', 'MySQL'],
     github: 'https://github.com/sushant347/Crimson-College-CMS',
     frontend: 'https://github.com/sushant347/Crimson-College-CMS/tree/main/frontend',
     image: campusCmsImg,
     imageAlt: 'Campus Service Hub admin dashboard showing complaint trends and campus activity',
+    caseStudy: {
+      name: 'Campus Service Hub',
+      status: 'College team project · local demo',
+      summary: 'A role-based campus portal with a draft, preview, publish, and restore workflow for administrators.',
+      evidence: 'https://github.com/sushant347/Crimson-College-CMS/blob/main/docs/CMS-REVIEW.md',
+      evidenceLabel: 'Engineering review and test notes',
+      sections: [
+        ['My contribution', 'I worked on the admin editor for campus branding and navigation, the release comparison screen, and independent loading for analytics panels.'],
+        ['Engineering decision', 'Administrators preview menus through the same server-side role filter used by the live site. New releases store a versioned snapshot, so restoring a menu preserves its release history.'],
+        ['Testing and limits', 'Backend tests cover draft visibility, publishing, and upgrades. A frontend test covers keeping local edits after a version conflict. The demo uses seeded records, and the repository documents technical verification without a campus adoption study.'],
+      ],
+    },
   },
   {
-    title: 'लिपिAI (LipiAI) : Nepali Writing Studio',
-    category: 'AI / NLP Tools',
-    tab: 'AI & ML',
-    description:
-      'Nepali writing studio with live Roman-to-Devanagari transliteration and spelling suggestions. Supports editing and exchanging Word documents and Excel spreadsheets.',
-    tech: ['NLP', 'React', 'Django REST', 'Electron', 'openpyxl'],
-    github: 'https://github.com/sushant347/nepali-transliteration-excel-tool',
-    image: lipiAiImg,
-  },
-  {
-    title: 'CIIS : Cybercrime Investigation Intelligence System',
-    category: 'Cyber Forensics Platform',
-    tab: 'AI & ML',
-    description:
-      'Forensic platform that turns screenshots, chat exports, and receipts into an evidence-backed investigation report — OCR and entity extraction, threat scoring, relationship correlation, attack timelines, and suspect ranking. Every score is deterministic, justified in writing, and traceable back to its source evidence.',
     tech: ['React', 'Django REST', 'PaddleOCR', 'Python', 'Graph Correlation'],
     github: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System',
     image: cybercrimeImg,
+    imageAlt: 'CIIS investigation workspace with evidence records and case actions',
+    caseStudy: {
+      name: 'CIIS',
+      status: 'Forensics project · local setup',
+      summary: 'Turns screenshots, chat exports, and receipts into a report whose findings can be checked against the evidence.',
+      evidence: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System#readme',
+      evidenceLabel: 'Pipeline architecture and test notes',
+      sections: [
+        ['My contribution', 'I built the evidence-processing pipeline that links OCR and entity extraction to case timelines, relationship analysis, and report generation.'],
+        ['Engineering decision', 'Scoring rules are deterministic, and findings retain a written justification and a link to the evidence. The optional retrieval assistant checks its citations against stored case sources before returning an answer.'],
+        ['Testing and limits', 'Automated checks cover extraction, correlation, reports, and the API. Routine CI uses OCR test doubles for repeatability, with the PaddleOCR integration checked separately. These tests establish software behavior, and accuracy on real cases still needs separate evaluation.'],
+      ],
+    },
   },
+];
+
+const otherProjects = [
   {
     title: 'CineMatch : Movie Recommendation System',
     category: 'AI / Recommendation System',
@@ -144,7 +171,7 @@ const Gallery = () => {
   const projectViewportRef = useRef(null);
 
   const filteredProjects = useMemo(
-    () => projects.filter((project) => activeTab === 'All' || project.tab === activeTab),
+    () => otherProjects.filter((project) => activeTab === 'All' || project.tab === activeTab),
     [activeTab]
   );
 
@@ -192,17 +219,7 @@ const Gallery = () => {
 
         {/* Header */}
         <header className="text-center mb-16 md:mb-20" data-aos="fade-down">
-          <span
-            className="inline-flex px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase mb-5"
-            style={{
-              background: 'var(--bg-tertiary)',
-              color: 'var(--accent-color)',
-              border: '1px solid var(--border-color)',
-            }}
-          >
-            Project Gallery
-          </span>
-          <h2 className="mt-5 text-4xl md:text-6xl font-bold" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-4xl md:text-6xl font-bold" style={{ color: 'var(--text-primary)' }}>
             Featured{' '}
             <span style={{ color: 'var(--accent-color)' }}>
               Work
@@ -212,177 +229,186 @@ const Gallery = () => {
             className="max-w-2xl mx-auto mt-5 text-base md:text-lg leading-relaxed"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Explore my work in web development, AI, and games, with source code and live demos where available.
+            Three case studies on building language tools, campus software, and reports that readers can verify against their sources.
           </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                aria-pressed={activeTab === tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  activeTab === tab ? 'text-white' : ''
-                }`}
-                style={{
-                  background:
-                    activeTab === tab ? 'var(--accent-color)' : 'var(--bg-tertiary)',
-                  color: activeTab === tab ? '#ffffff' : 'var(--text-secondary)',
-                  border: '1px solid var(--border-color)',
-                }}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
         </header>
 
-        <div className="relative w-full max-w-6xl mx-auto">
-          <div
-            key={activeTab}
-            ref={projectViewportRef}
-            className="project-carousel-viewport"
-            role="region"
-            aria-label="Featured projects"
-            tabIndex={0}
-            onKeyDown={handleProjectKeyDown}
-            onScroll={(event) => updatePosition(event.currentTarget)}
-          >
-            {filteredProjects.map((project) => (
-              <article
-                key={project.title}
-                className="project-carousel-card group relative rounded-2xl border flex flex-col overflow-hidden"
-                style={{
-                  background: 'var(--card-bg)',
-                  borderColor: 'var(--border-color)',
-                  boxShadow: '0 12px 40px -16px var(--shadow-color)',
-                }}
-              >
-                <div className="absolute top-0 left-0 w-full h-[3px] z-10" style={{ background: 'var(--accent-color)' }} />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => <FeaturedProject key={project.caseStudy.name} project={project} />)}
+        </div>
 
-                {/* Banner */}
-                <div className="relative overflow-hidden h-44 sm:h-48 shrink-0">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt || project.title}
-                    loading="lazy"
-                    decoding="async"
-                    width={1280}
-                    height={720}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Bottom fade */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
-                  {/* Category badge */}
-                  <span
-                    className="absolute top-3 left-3 z-10 text-[11px] px-3 py-1 rounded-full font-semibold tracking-wide uppercase backdrop-blur-sm"
-                    style={{
-                      background: 'var(--card-bg)',
-                      color: 'var(--text-secondary)',
-                      border: '1px solid var(--border-color)',
-                    }}
-                  >
-                    {project.category}
-                  </span>
-                </div>
+        <section className="mt-20" aria-labelledby="other-projects-heading">
+          <header className="mb-10 text-center">
+            <h2 id="other-projects-heading" className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">Other projects</h2>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={activeTab === tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    activeTab === tab ? 'text-white' : ''
+                  }`}
+                  style={{
+                    background:
+                      activeTab === tab ? 'var(--accent-color)' : 'var(--bg-tertiary)',
+                    color: activeTab === tab ? '#ffffff' : 'var(--text-secondary)',
+                    border: '1px solid var(--border-color)',
+                  }}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </header>
 
-                {/* Card body */}
-                <div className="p-5 sm:p-6 flex flex-col flex-1">
-                  <h3 className="text-lg sm:text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-                    {project.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed flex-1 mb-4" style={{ color: 'var(--text-secondary)' }}>
-                    {project.description}
-                  </p>
+          <div className="relative w-full max-w-6xl mx-auto">
+            <div
+              key={activeTab}
+              ref={projectViewportRef}
+              className="project-carousel-viewport"
+              role="region"
+              aria-label="Other projects gallery"
+              tabIndex={0}
+              onKeyDown={handleProjectKeyDown}
+              onScroll={(event) => updatePosition(event.currentTarget)}
+            >
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.title}
+                  className="project-carousel-card group relative rounded-2xl border flex flex-col overflow-hidden"
+                  style={{
+                    background: 'var(--card-bg)',
+                    borderColor: 'var(--border-color)',
+                    boxShadow: '0 12px 40px -16px var(--shadow-color)',
+                  }}
+                >
+                  <div className="absolute top-0 left-0 w-full h-[3px] z-10" style={{ background: 'var(--accent-color)' }} />
 
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.tech.map((item) => (
-                      <span
-                        key={`${project.title}-${item}`}
-                        className="text-xs font-medium px-3 py-1 rounded-full"
-                        style={{
-                          background: 'var(--bg-tertiary)',
-                          border: '1px solid var(--border-color)',
-                          color: 'var(--text-secondary)',
-                        }}
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action buttons */}
-                  <div className="flex flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
-                    {(project.frontend || project.live) && (
-                      <a
-                        href={project.frontend || project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative z-10 flex-1 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
-                        style={{ background: 'var(--accent-color)' }}
-                      >
-                        <ExternalLink size={15} /> {project.frontend ? 'Frontend source' : 'Live Demo'}
-                      </a>
-                    )}
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`relative z-10 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.03] ${
-                        project.frontend || project.live ? 'flex-1' : 'w-full'
-                      }`}
+                  {/* Banner */}
+                  <div className="relative overflow-hidden h-44 sm:h-48 shrink-0">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt || project.title}
+                      loading="lazy"
+                      decoding="async"
+                      width={1280}
+                      height={720}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                    {/* Bottom fade */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+                    {/* Category badge */}
+                    <span
+                      className="absolute top-3 left-3 z-10 text-[11px] px-3 py-1 rounded-full font-semibold tracking-wide uppercase backdrop-blur-sm"
                       style={{
-                        background: 'var(--bg-tertiary)',
-                        color: 'var(--text-primary)',
+                        background: 'var(--card-bg)',
+                        color: 'var(--text-secondary)',
                         border: '1px solid var(--border-color)',
                       }}
                     >
-                      <Github size={15} /> GitHub
-                    </a>
+                      {project.category}
+                    </span>
                   </div>
+
+                  {/* Card body */}
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <h3 className="text-lg sm:text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
+                      {project.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed flex-1 mb-4" style={{ color: 'var(--text-secondary)' }}>
+                      {project.description}
+                    </p>
+
+                    {/* Tech badges */}
+                    <div className="flex flex-wrap gap-2 mb-5">
+                      {project.tech.map((item) => (
+                        <span
+                          key={`${project.title}-${item}`}
+                          className="text-xs font-medium px-3 py-1 rounded-full"
+                          style={{
+                            background: 'var(--bg-tertiary)',
+                            border: '1px solid var(--border-color)',
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex flex-wrap gap-3 pt-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
+                      {(project.frontend || project.live) && (
+                        <a
+                          href={project.frontend || project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative z-10 flex-1 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.03] hover:brightness-110"
+                          style={{ background: 'var(--accent-color)' }}
+                        >
+                          <ExternalLink size={15} /> {project.frontend ? 'Frontend source' : 'Live Demo'}
+                        </a>
+                      )}
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`relative z-10 inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.03] ${
+                          project.frontend || project.live ? 'flex-1' : 'w-full'
+                        }`}
+                        style={{
+                          background: 'var(--bg-tertiary)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--border-color)',
+                        }}
+                      >
+                        <Github size={15} /> GitHub
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {position.last > 0 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous project"
+                  onClick={() => scrollToProject(position.index - 1)}
+                  disabled={position.index === 0}
+                  className="certificate-carousel-control certificate-carousel-control-left"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next project"
+                  onClick={() => scrollToProject(position.index + 1)}
+                  disabled={position.index >= position.last}
+                  className="certificate-carousel-control certificate-carousel-control-right"
+                >
+                  <ChevronRight size={20} />
+                </button>
+
+                <div className="project-carousel-dots" role="group" aria-label="Choose project">
+                  {filteredProjects.slice(0, position.last + 1).map((project, index) => (
+                    <button
+                      key={project.title}
+                      type="button"
+                      aria-label={`Scroll to ${project.title}`}
+                      aria-current={position.index === index ? 'true' : undefined}
+                      onClick={() => scrollToProject(index)}
+                      className={`certificate-carousel-dot ${position.index === index ? 'is-active' : ''}`}
+                    />
+                  ))}
                 </div>
-              </article>
-            ))}
+              </>
+            )}
           </div>
-
-          {position.last > 0 && (
-            <>
-              <button
-                type="button"
-                aria-label="Previous project"
-                onClick={() => scrollToProject(position.index - 1)}
-                disabled={position.index === 0}
-                className="certificate-carousel-control certificate-carousel-control-left"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next project"
-                onClick={() => scrollToProject(position.index + 1)}
-                disabled={position.index >= position.last}
-                className="certificate-carousel-control certificate-carousel-control-right"
-              >
-                <ChevronRight size={20} />
-              </button>
-
-              <div className="project-carousel-dots" role="group" aria-label="Choose project">
-                {filteredProjects.slice(0, position.last + 1).map((project, index) => (
-                  <button
-                    key={project.title}
-                    type="button"
-                    aria-label={`Scroll to ${project.title}`}
-                    aria-current={position.index === index ? 'true' : undefined}
-                    onClick={() => scrollToProject(index)}
-                    className={`certificate-carousel-dot ${position.index === index ? 'is-active' : ''}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+        </section>
 
       </div>
     </section>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Github, Instagram, Mail, Phone, MessageCircle } from 'lucide-react';
+import { contactEmailLink } from '../contactDetails';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -7,7 +8,7 @@ const Footer = () => {
   const socialLinks = [
     { icon: Github, url: 'https://github.com/sushant347', label: 'GitHub' },
     { icon: Instagram, url: 'https://www.instagram.com/sushantgautam258/', label: 'Instagram' },
-    { icon: Mail, url: 'mailto:sushantgautam98677@gmail.com', label: 'Email' },
+    { icon: Mail, url: contactEmailLink, label: 'Email' },
     { icon: Phone, url: 'tel:+9779869465432', label: 'Phone' },
     { icon: MessageCircle, url: 'https://wa.me/9779869465432', label: 'WhatsApp' },
   ];

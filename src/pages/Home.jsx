@@ -6,13 +6,7 @@ import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
 import blackWalkingVideo from '../components/images/hero_walk_black.mp4';
 import whiteWalkingOpening from '../components/images/hero_walk_white_opening.webp';
 import blackWalkingOpening from '../components/images/hero_walk_black_opening.webp';
-
-const roles = [
-  'Full Stack Developer',
-  'AI Engineer',
-  'Machine Learning Builder',
-  'Computer Engineer',
-];
+import { contactEmailLink } from '../contactDetails';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const LIGHT_WALK_SCALE = 1.28;
@@ -292,36 +286,10 @@ const HeroPortrait = React.memo(function HeroPortrait() {
 });
 
 const Home = () => {
-  const [currentRole, setCurrentRole] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
-  useEffect(() => {
-    const handleTyping = () => {
-      const i = loopNum % roles.length;
-      const fullText = roles[i];
-      setCurrentRole(
-        isDeleting
-          ? fullText.substring(0, currentRole.length - 1)
-          : fullText.substring(0, currentRole.length + 1)
-      );
-      setTypingSpeed(isDeleting ? 50 : 150);
-      if (!isDeleting && currentRole === fullText) {
-        setTimeout(() => setIsDeleting(true), 2000);
-      } else if (isDeleting && currentRole === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [currentRole, isDeleting, loopNum, typingSpeed]);
-
   const socialLinks = [
     { icon: Github,    url: 'https://github.com/sushant347',                    label: 'GitHub'    },
     { icon: Instagram, url: 'https://www.instagram.com/sushantgautam258/',      label: 'Instagram' },
-    { icon: Mail,      url: 'mailto:sushantgautam98677@gmail.com',              label: 'Email'     },
+    { icon: Mail,      url: contactEmailLink,              label: 'Email'     },
     { icon: Phone,     url: 'tel:+9779869465432',                               label: 'Phone'     },
   ];
 
@@ -384,39 +352,11 @@ const Home = () => {
               </h1>
             </div>
 
-            {/* Typing Role */}
-            <div
-              data-aos="fade-left"
-              data-aos-delay="250"
-              className="flex items-center justify-center lg:justify-start gap-2 text-lg sm:text-xl md:text-2xl"
-            >
-              <span style={{ color: 'var(--text-secondary)' }}>I&apos;m a</span>
-              <span className="font-bold" style={{ color: 'var(--text-primary)' }}>
-                {currentRole}
-                <span
-                  className="animate-blink ml-0.5 inline-block w-[3px] h-6 align-middle"
-                  style={{ background: 'var(--accent-color)' }}
-                />
-              </span>
-            </div>
-
-            {/* Description */}
             <p
-              data-aos="fade-left"
-              data-aos-delay="350"
-              className="text-sm sm:text-base md:text-[1.05rem] leading-[1.9] max-w-xl mx-auto lg:mx-0"
-              style={{ color: 'var(--text-secondary)', textAlign: 'justify' }}
+              className="max-w-xl text-lg sm:text-xl md:text-2xl leading-relaxed font-semibold"
+              style={{ color: 'var(--text-primary)' }}
             >
-              I build user-focused web applications with React, Django, and practical AI integration.
-              I enjoy turning ideas into reliable, maintainable, and polished digital products.
-            </p>
-            <p
-              data-aos="fade-left"
-              data-aos-delay="400"
-              className="text-sm sm:text-base md:text-[1.02rem] leading-[1.9] max-w-xl mx-auto lg:mx-0"
-              style={{ color: 'var(--text-secondary)', textAlign: 'justify' }}
-            >
-              Based in Nepal, I focus on full stack web apps, AI-powered products, and project work that combines strong engineering with practical machine learning.
+              Computer engineering student building full-stack applications and practical AI features with React, Django, and Python.
             </p>
 
             {/* Buttons */}
@@ -470,11 +410,6 @@ const Home = () => {
         </div>
       </div>
 
-      <style>{`
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-        .animate-blink { animation: blink 1s step-end infinite; }
-        .hero-photo { filter: none; }
-      `}</style>
     </section>
   );
 };

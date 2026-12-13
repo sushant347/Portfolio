@@ -1,13 +1,14 @@
 import React from 'react';
 import { Mail, Phone, MapPin, ArrowRight, MessageCircle } from 'lucide-react';
+import { contactEmail, contactEmailLink } from '../contactDetails';
 
 const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
       title: 'Email',
-      content: 'sushant98677@gmail.com',
-      link: 'mailto:sushant98677@gmail.com',
+      content: contactEmail,
+      link: contactEmailLink,
       label: 'Send an email'
     },
     {
@@ -37,8 +38,8 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email Me',
-      detail: 'sushant98677@gmail.com',
-      link: 'mailto:sushant98677@gmail.com',
+      detail: contactEmail,
+      link: contactEmailLink,
     },
     {
       icon: Phone,

@@ -60,9 +60,9 @@ const About = () => {
               className="text-4xl md:text-5xl font-bold leading-[1.3] pb-2"
               style={{ color: 'var(--text-primary)' }}
             >
-              Building clean products
+              Building software
               <span className="inline-block pb-2 ml-2" style={{ color: 'var(--accent-color)' }}>
-                with full stack and AI focus
+                for everyday workflows
               </span>
             </h2>
 
@@ -75,13 +75,10 @@ const About = () => {
               }}
             >
               <p className="text-base md:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                I am Sushant Gautam, a Computer Engineering student and aspiring full stack developer and AI engineer. My work combines clean frontend experiences, scalable backend architecture, and practical machine learning where it creates clear product value.
+                I’m a computer engineering student based in Nepal. I build React interfaces and Python APIs for projects like a Nepali writing studio and a portal that brings academic and campus services into one place.
               </p>
               <p className="text-base md:text-lg leading-relaxed mt-4" style={{ color: 'var(--text-secondary)' }}>
-                I focus on end-to-end delivery: understanding requirements, translating them into maintainable systems, and shipping polished results. I am especially interested in AI-powered web applications, recommendation systems, and NLP-driven products.
-              </p>
-              <p className="text-base md:text-lg leading-relaxed mt-4" style={{ color: 'var(--text-secondary)' }}>
-                If you are looking for a React developer, Django developer, or an engineer who wants to build full stack and AI projects from scratch, I focus on strong UI, practical deployment workflows, and real problem solving.
+                In my language and data projects, I’m interested in how people can check and correct the results. That means offering alternative spellings in LipiAI and keeping a link to the source in evidence reports.
               </p>
             </div>
           </div>
