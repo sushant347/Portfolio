@@ -3,9 +3,7 @@ import { Github, Instagram, Mail, ArrowDownRight, Download, MapPin } from 'lucid
 import { useTheme } from '../context/ThemeContext';
 import mePhoto from '../components/images/MePhotoo.webp';
 import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
-import blackWalkingVideo from '../components/images/hero_walk_black.mp4';
 import whiteWalkingOpening from '../components/images/hero_walk_white_opening.webp';
-import blackWalkingOpening from '../components/images/hero_walk_black_opening.webp';
 import { contactEmailLink } from '../contactDetails';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
@@ -116,7 +114,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
   const [hasFrame, setHasFrame] = useState(false);
   const [failed, setFailed] = useState(false);
   const isDark = theme === 'dark';
-  const showPortrait = reduceMotion || failed;
+  const showPortrait = isDark || reduceMotion || failed;
   const cropWalkingFrame = !isDark && !showPortrait;
 
   useEffect(() => {
@@ -204,7 +202,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       style={cropWalkingFrame ? { '--hero-walk-scale': LIGHT_WALK_SCALE } : undefined}
     >
       <img
-        src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
+        src={showPortrait ? mePhoto : whiteWalkingOpening}
         alt="Sushant Gautam"
         loading="eager"
         fetchpriority="high"
@@ -214,6 +212,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       />
       {!showPortrait && (
         <>
+          <img src={mePhoto} alt="" aria-hidden="true" className="hero-walk-frame dark-theme-fallback" draggable={false} />
           <canvas
             ref={canvasRef}
             aria-hidden="true"
@@ -221,7 +220,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
           />
           <video
             ref={videoRef}
-            src={isDark ? blackWalkingVideo : whiteWalkingVideo}
+            src={whiteWalkingVideo}
             muted
             playsInline
             preload="auto"
