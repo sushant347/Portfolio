@@ -1,92 +1,19 @@
 import React from 'react';
-import mePhoto from '../components/images/MePhotoo.png';
 
-const About = () => {
+export default function About() {
   return (
-    <section
-      id="about"
-      className="relative min-h-screen py-20 sm:py-24 px-4 sm:px-6 overflow-hidden section-shell"
-      style={{ background: 'var(--bg-primary)' }}
-    >
-      <div className="relative z-10 max-w-7xl mx-auto space-y-16">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div data-aos="fade-right" className="relative hidden lg:block">
-            <div
-              className="relative rounded-3xl overflow-hidden border"
-              style={{ borderColor: 'var(--border-color)' }}
-            >
-              <img
-                src={mePhoto}
-                alt="Sushant Gautam"
-                loading="lazy"
-                decoding="async"
-                width={760}
-                height={960}
-                className="w-full h-[340px] sm:h-[490px] object-cover object-top"
-              />
-              <div
-                className="absolute inset-0"
-                style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.4), transparent 55%)' }}
-              ></div>
-              <div className="absolute left-5 bottom-5">
-                <span
-                  className="inline-flex px-4 py-2 rounded-full text-xs tracking-wider uppercase font-semibold"
-                  style={{
-                    background: 'rgba(255,255,255,0.15)',
-                    color: '#ffffff',
-                    border: '1px solid rgba(255,255,255,0.3)',
-                    backdropFilter: 'blur(8px)',
-                  }}
-                >
-                  Sushant Gautam
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6" data-aos="fade-left">
-            <div
-              className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{
-                background: 'var(--bg-tertiary)',
-                color: 'var(--accent-color)',
-                border: '1px solid var(--border-color)',
-              }}
-            >
-              About Me
-            </div>
-
-            <h2
-              className="text-4xl md:text-5xl font-bold leading-[1.3] pb-2"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Building software
-              <span className="inline-block pb-2 ml-2" style={{ color: 'var(--accent-color)' }}>
-                for everyday workflows
-              </span>
-            </h2>
-
-            <div
-              className="p-6 sm:p-8 rounded-2xl border"
-              style={{
-                background: 'var(--card-bg)',
-                borderColor: 'var(--border-color)',
-                boxShadow: '0 10px 30px -15px var(--shadow-color)',
-              }}
-            >
-              <p className="text-base md:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                I’m a computer engineering student based in Nepal. I build React interfaces and Python APIs for projects like a Nepali writing studio and a portal that brings academic and campus services into one place.
-              </p>
-              <p className="text-base md:text-lg leading-relaxed mt-4" style={{ color: 'var(--text-secondary)' }}>
-                In my language and data projects, I’m interested in how people can check and correct the results. That means offering alternative spellings in LipiAI and keeping a link to the source in evidence reports.
-              </p>
-            </div>
-          </div>
+    <section className="section" id="about">
+      <div className="wrap split">
+        <div>
+          <h2>About me<span>.</span></h2>
+          <p className="education">B.E. in Computer Engineering<br />Himalaya Engineering College<br />Lalitpur, Nepal · Class of 2027 (expected)</p>
         </div>
-
+        <div className="story">
+          <p>I’m interested in what happens between a suggestion on screen and the moment someone decides to trust it.</p>
+          <p>In LipiAI, that means giving writers a choice when a Nepali word has several possible spellings. In Campus Service Hub, it means letting administrators see a student’s menu before publishing a change.</p>
+          <p>I study computer engineering in Nepal and I’m looking for opportunities in full-stack development and applied machine learning.</p>
+        </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}
