@@ -93,6 +93,7 @@ p { color: var(--body); line-height: 1.65; font-size: 1rem; }
 .availability { display: inline-flex; align-items: center; gap: 10px; color: var(--body); }
 .availability span { width: 8px; height: 8px; border-radius: 50%; background: #19875b; box-shadow: 0 0 0 4px #269b6620; }
 h1 { font-size: clamp(5.6rem, 8.7vw, 8.25rem); line-height: .94; margin: 24px 0 30px; letter-spacing: -.065em; word-spacing: .06em; }
+#intro-name { font-size: clamp(3.6rem, 7.45vw, 6.8rem); line-height: 1.08; }
 .role { text-wrap: balance; color: var(--ink); font-weight: 700; font-size: clamp(1.05rem, 1.55vw, 1.34rem); letter-spacing: -.02em; line-height: 1.5; }
 .typewriter { font-family: var(--mono); font-weight: 500; }
 .typed-word { white-space: nowrap; }
@@ -184,7 +185,7 @@ dialog[open] { animation: enter .23s ease-out; }
 .keyboard button { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; font-size: .76rem; font-weight: 750; border-radius: 10px; min-height: 96px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 0 var(--line), 0 6px 6px #0001; }
 .keyboard button[aria-pressed=true]::after {
   content: ''; width: 6px; height: 6px; border-radius: 50%; position: absolute;
-  top: 9px; right: 9px; background: var(--accent); box-shadow: 0 0 6px var(--accent);
+  top: 9px; right: 9px; background: var(--glow); box-shadow: 0 0 7px var(--glow); pointer-events: none;
 }
 .keyboard button svg { width: 26px; height: 26px; }
 .keyboard button:hover { color: var(--link); transform: translateY(-2px); }
@@ -233,6 +234,7 @@ dialog[open] { animation: enter .23s ease-out; }
   .intro { padding: 46px 0 16px; }
   h1 { font-size: clamp(4rem, 11.2vw, 6.5rem); margin: 18px 0 22px; }
   h1 br { display: none; }
+  #intro-name { font-size: 8.85vw; }
   .role { font-size: 1.05rem; }
   .intro-copy { margin-top: 12px; max-width: 54ch; }
   .actions { margin-top: 22px; }
@@ -301,8 +303,16 @@ dialog[open] { animation: enter .23s ease-out; }
 [data-theme=dark] .primary { color:#141414; }
 .keyboard { background:var(--tint); border:2px solid var(--line); border-bottom-width:7px; gap:8px; }
 .keyboard button, .keyboard button:hover, .keyboard button:active, .keyboard button[aria-pressed=true] { padding:0; border:0; transform:none; background:#52504d; box-shadow:none; min-height:74px; }
-.keycap { align-self:stretch; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:8px 1px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font:500 .72rem var(--mono); transform:translateY(-5px); transition:transform 140ms ease-out; }
-.keyboard button:hover .keycap { transform:translateY(-7px); }
+.keycap { align-self:stretch; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:8px 1px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font:500 .72rem var(--mono); transform:translateY(-5px); transition:transform 140ms ease-out, box-shadow 160ms, border-color 160ms; }
+.keyboard button:is(:hover, :focus-visible, :active) .keycap {
+  transform: translateY(-7px);
+  border-color: var(--glow);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--glow) 24%, transparent),
+              0 0 16px color-mix(in srgb, var(--glow) 65%, transparent);
+}
+.keyboard button:is(:hover, :focus-visible, :active) svg {
+  filter: drop-shadow(0 0 5px var(--glow));
+}
 .keyboard button[aria-pressed=true] .keycap { background:var(--ink); color:var(--paper); }
 .keyboard button:active .keycap { transform:translateY(-1px); transition-duration:35ms; }
 .keyboard button:focus-visible { outline-offset:5px; }
@@ -325,3 +335,11 @@ figcaption,.sample label { font-family:var(--mono); font-size:.84rem; }
 #gallery .feature-screen { cursor:pointer; }
 .story-page figcaption { margin:12px 0; color:var(--body); }
 .keyboard button:focus-visible { outline:3px solid var(--link); }
+.project-enquiry {
+  margin-top: 48px;
+  padding: clamp(20px, 4vw, 40px);
+  border-left: 4px solid var(--accent);
+  background: var(--tint);
+}
+.project-enquiry .button { display: inline-flex; margin-top: 12px; }
+.story-page .project-enquiry h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }

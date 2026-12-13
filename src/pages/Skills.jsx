@@ -4,50 +4,78 @@ import { SiDjango, SiFastapi, SiPostgresql, SiScikitlearn, SiMysql } from 'react
 import { TextSearch } from 'lucide-react';
 
 const skills = [
-  [FaPython, 'Python', 'I use Python for file conversion in LipiAI and text processing in CineMatch.'],
+  [
+    FaPython,
+    'Python',
+    'I use Python to extract text from documents and build timelines in CIIS.',
+    '/?project=ciis',
+    '#419cff',
+  ],
+  [
+    SiScikitlearn,
+    'scikit-learn',
+    'In CineMatch, I use TF-IDF to compare movie descriptions and suggest similar films.',
+    'https://github.com/sushant347/CineMatch',
+    '#ff933a',
+  ],
+  [
+    TextSearch,
+    'NLP',
+    'In CineScope, I analyze movie reviews to identify sentiment about individual aspects of a film.',
+    'https://github.com/sushant347/CineScope-Intelligence',
+    '#bf79ff',
+  ],
+  [
+    SiFastapi,
+    'FastAPI',
+    'I use FastAPI to check campus roles and keep drafts separate from published settings.',
+    '/?project=campus-service-hub',
+    '#15d5b2',
+  ],
+  [
+    SiDjango,
+    'Django',
+    'I built Django REST endpoints to import and export Word and Excel files in LipiAI.',
+    '/?project=lipiai',
+    '#55ce69',
+  ],
+  [
+    FaReact,
+    'React',
+    'I built the Campus Service Hub editor and its preview for each campus role.',
+    '/?project=campus-service-hub',
+    '#37daff',
+  ],
   [
     FaJs,
     'JavaScript',
     'I wrote spreadsheet controls, keyboard navigation, and local draft recovery for LipiAI.',
-  ],
-  [FaReact, 'React', 'I built the Campus Service Hub editor and its preview for each campus role.'],
-  [SiDjango, 'Django', 'I use Django REST Framework for document uploads, exports, and recommendation APIs.'],
-  [
-    SiFastapi,
-    'FastAPI',
-    'Campus Service Hub uses FastAPI to check roles and keep draft changes separate from published settings.',
+    '/?project=lipiai',
+    '#ffcc26',
   ],
   [
     SiPostgresql,
     'PostgreSQL',
     'ElectroNest uses relational tables to connect customers, inventory, and orders.',
+    'https://github.com/sushant347/ElectroNest',
+    '#8289ff',
   ],
-  [SiMysql, 'MySQL', 'Campus Service Hub uses MySQL with SQLAlchemy models and Alembic migrations.'],
-  [SiScikitlearn, 'scikit-learn', 'CineMatch uses TF-IDF features to compare movie descriptions.'],
   [
-    TextSearch,
-    'NLP',
-    'CineScope labels sentiment in film reviews. LipiAI converts Romanized Nepali to Devanagari.',
+    SiMysql,
+    'MySQL',
+    'Campus Service Hub uses MySQL with SQLAlchemy models and Alembic migrations.',
+    '/?project=campus-service-hub',
+    '#fa78b2',
   ],
   [
     FaGitAlt,
     'Git',
     'I use Git to track changes across the React editor and Python API in Campus Service Hub.',
+    'https://github.com/sushant347/Crimson-College-CMS/commits/main/',
+    '#ff614a',
   ],
 ];
 
-const evidence = [
-  'lipiai',
-  'lipiai',
-  'campus-service-hub',
-  'lipiai',
-  'campus-service-hub',
-  'https://github.com/sushant347/ElectroNest',
-  'campus-service-hub',
-  'https://github.com/sushant347/CineMatch',
-  'lipiai',
-  'https://github.com/sushant347/Crimson-College-CMS/commits/main/',
-];
 function TypedExample({ text }) {
   const [length, setLength] = useState(0);
   useEffect(() => {
@@ -92,7 +120,7 @@ function TypedExample({ text }) {
 
 export default function Skills() {
   const [selected, setSelected] = useState(0);
-  const [, name, example] = skills[selected];
+  const [, name, example, evidence] = skills[selected];
   const navigate = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const keys = [...event.currentTarget.children];
@@ -126,14 +154,7 @@ export default function Skills() {
             <p>
               <TypedExample key={name} text={example} />
             </p>
-            <a
-              className="text-link"
-              href={
-                evidence[selected].startsWith('https')
-                  ? evidence[selected]
-                  : '/?project=' + evidence[selected]
-              }
-            >
+            <a className="text-link" href={evidence}>
               Explore the work ↗
             </a>
           </div>
@@ -144,9 +165,10 @@ export default function Skills() {
           role="group"
           aria-label="Select a skill to see where I use it"
         >
-          {skills.map(([Icon, label], index) => (
+          {skills.map(([Icon, label, , , glow], index) => (
             <button
               key={label}
+              style={{ '--glow': glow }}
               type="button"
               aria-pressed={selected === index}
               onPointerEnter={(event) => {
