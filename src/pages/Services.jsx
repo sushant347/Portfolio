@@ -1,38 +1,39 @@
 import React from 'react';
+import { AppWindow, Database, BrainCircuit } from 'lucide-react';
+
+const services = [
+  [
+    BrainCircuit,
+    'AI and machine learning',
+    'I prepare data, compare models, and build features for text analysis, search, and personalized recommendations.',
+  ],
+  [
+    AppWindow,
+    'Web applications',
+    'I build React dashboards and portals where people can manage records, review requests, and track progress.',
+  ],
+  [
+    Database,
+    'APIs and automation',
+    'I connect Python APIs to SQL databases and automate repetitive tasks such as file imports, validation, and reporting.',
+  ],
+];
 
 export default function Services() {
   return (
     <section className="section" id="services">
-      <div className="wrap split">
-        <div>
-          <h2>
-            Collaboration<span>.</span>
-          </h2>
-          <p className="education">
-            Campus Service Hub
-            <br />
-            Crimson College CMS · Team project
-          </p>
-        </div>
-        <div className="story">
-          <p>
-            Our team built a portal for students, faculty, and campus administrators. I worked on the admin
-            editor and dashboard.
-          </p>
-          <p>
-            I connected the React menu preview to the same role checks the server uses for published menus.
-            That lets an administrator see what a student will see before a change goes live.
-          </p>
-          <p>
-            I also made dashboard panels load independently. If one request fails, staff can still use the
-            other reports.
-          </p>
-          <div className="inline-links">
-            <a href="/?project=campus-service-hub">Read the case study →</a>
-            <a href="https://github.com/sushant347/Crimson-College-CMS/tree/main/frontend">
-              Frontend code ↗
-            </a>
-          </div>
+      <div className="wrap">
+        <h2>
+          Services<span>.</span>
+        </h2>
+        <div className="service-list">
+          {services.map(([Icon, title, description]) => (
+            <article key={title}>
+              <Icon aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

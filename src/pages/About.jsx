@@ -18,17 +18,18 @@ export default function About() {
         </div>
         <div className="story">
           <p>
-            I’m Sushant Gautam, a computer engineering student in Lalitpur, Nepal. I’m working toward a career
-            in AI engineering.
+            I’m Sushant Gautam, a computer engineering student in Nepal focused on applied AI and full-stack
+            development.
           </p>
           <p>
-            I’m interested in how people decide whether to trust a suggestion. In CineMatch, I combined movie
-            descriptions with viewing preferences and showed why a film came up. In LipiAI, I gave writers a
-            choice when the same Roman letters could mean several Nepali words.
+            I’m drawn to the decisions behind a prediction. What patterns did the model learn? Where does it
+            make mistakes? How can someone check the result? Those questions guide how I prepare data, compare
+            models, and design interfaces.
           </p>
           <p>
-            I also build the software around those features, from Python APIs and SQL databases to the React
-            screens people use every day.
+            I work across the full application, from SQL databases and Python services to the React interface.
+            I’m especially interested in language processing, recommendation systems, and tools that make
+            everyday work easier.
           </p>
         </div>
       </div>

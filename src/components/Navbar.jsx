@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 
 const links = [
   ['gallery', 'Work'], ['about', 'About'], ['skills', 'Skills'],
-  ['services', 'Collaboration'], ['certificates', 'Certificates'],
+  ['services', 'Services'], ['certificates', 'Certificates'],
 ];
 
 export default function Navbar() {

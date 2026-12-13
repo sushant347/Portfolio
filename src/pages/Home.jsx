@@ -306,8 +306,8 @@ export default function Home() {
           </h1>
           <p className="role">Applied machine learning and full-stack development.</p>
           <p className="intro-copy">
-            I build software that helps people write in Nepali, find movies they’ll enjoy, and trace extracted
-            text back to its source.
+            I turn complex data into tools people can use. I build and evaluate machine learning models,
+            connect them to Python APIs, and design React interfaces that make the results easy to understand.
           </p>
           <div className="actions">
             <a href="#gallery" className="button primary">
