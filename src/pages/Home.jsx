@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Github, Instagram, Mail, ArrowDownRight, Download, MapPin } from 'lucide-react';
-import Typewriter from '../components/Typewriter';
 import { useTheme } from '../context/ThemeContext';
 import mePhoto from '../components/images/MePhotoo.webp';
 import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
@@ -48,11 +47,11 @@ const createStackedAlphaRenderer = (canvas) => {
 
   const vertexShader = compileShader(
     gl.VERTEX_SHADER,
-    'attribute vec2 position; varying vec2 uv; void main() { gl_Position = vec4(position, 0.0, 1.0); uv = position * 0.5 + 0.5; }'
+    'attribute vec2 position; varying vec2 uv; void main() { gl_Position = vec4(position, 0.0, 1.0); uv = position * 0.5 + 0.5; }',
   );
   const fragmentShader = compileShader(
     gl.FRAGMENT_SHADER,
-    'precision mediump float; uniform sampler2D videoFrame; varying vec2 uv; void main() { vec3 color = texture2D(videoFrame, vec2(uv.x * 0.5, uv.y)).rgb; float alpha = texture2D(videoFrame, vec2(0.5 + uv.x * 0.5, uv.y)).r; gl_FragColor = vec4(color, alpha); }'
+    'precision mediump float; uniform sampler2D videoFrame; varying vec2 uv; void main() { vec3 color = texture2D(videoFrame, vec2(uv.x * 0.5, uv.y)).rgb; float alpha = texture2D(videoFrame, vec2(0.5 + uv.x * 0.5, uv.y)).r; gl_FragColor = vec4(color, alpha); }',
   );
   const program = gl.createProgram();
   if (!program) throw new Error('Unable to create hero video program');
@@ -77,11 +76,7 @@ const createStackedAlphaRenderer = (canvas) => {
 
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(
-    gl.ARRAY_BUFFER,
-    new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-    gl.STATIC_DRAW
-  );
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   gl.activeTexture(gl.TEXTURE0);
@@ -181,6 +176,12 @@ const HeroWalk = ({ theme, reduceMotion }) => {
     video.addEventListener('ended', handleEnded);
     video.addEventListener('error', handleFailure);
     canvas.addEventListener('webglcontextlost', handleFailure);
+    const pace = () => {
+      if (Number.isFinite(video.duration))
+        video.playbackRate = Math.min(16, Math.max(0.25, video.duration / 3.2));
+    };
+    video.addEventListener('loadedmetadata', pace);
+    pace();
     video.muted = true;
     video.play()?.catch(handleFailure);
 
@@ -191,6 +192,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       video.removeEventListener('ended', handleEnded);
       video.removeEventListener('error', handleFailure);
       canvas.removeEventListener('webglcontextlost', handleFailure);
+      video.removeEventListener('loadedmetadata', pace);
       video.pause();
       renderer.dispose();
     };
@@ -212,7 +214,11 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       />
       {!showPortrait && (
         <>
-          <canvas ref={canvasRef} aria-hidden="true" className={`hero-walk-frame${hasFrame ? '' : ' invisible'}`} />
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={`hero-walk-frame${hasFrame ? '' : ' invisible'}`}
+          />
           <video
             ref={videoRef}
             src={isDark ? blackWalkingVideo : whiteWalkingVideo}
@@ -246,11 +252,19 @@ const HeroPortrait = React.memo(function HeroPortrait() {
     };
   }, []);
 
-  return <HeroWalk key={`${theme}-${reduceMotion}`} theme={theme} reduceMotion={reduceMotion} />;
+  const initialTheme = useRef(theme);
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    if (theme !== initialTheme.current || reduceMotion) setStill(true);
+  }, [theme, reduceMotion]);
+
+  return <HeroWalk theme={theme} reduceMotion={still || reduceMotion || theme !== initialTheme.current} />;
 });
 
 const localTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit',
+  timeZone: 'Asia/Kathmandu',
+  hour: '2-digit',
+  minute: '2-digit',
 });
 
 function NepalTime() {
@@ -259,31 +273,51 @@ function NepalTime() {
     const timer = window.setInterval(() => setTime(localTime.format(new Date())), 10000);
     return () => window.clearInterval(timer);
   }, []);
-  return <span className="location"><MapPin size={15} /> Kathmandu, Nepal <span>{time} NPT</span></span>;
+  return (
+    <span className="location">
+      <MapPin size={15} /> Kathmandu, Nepal <span>{time} NPT</span>
+    </span>
+  );
 }
 
 export default function Home() {
+  const [download, setDownload] = useState('');
   const handleDownloadCV = async () => {
-    const { downloadCv } = await import('../downloadCv');
-    downloadCv();
+    setDownload('Preparing résumé…');
+    try {
+      const { downloadCv } = await import('../downloadCv');
+      await downloadCv();
+      setDownload('');
+    } catch {
+      setDownload('Download failed. Try again.');
+    }
   };
 
   return (
     <section id="home" aria-labelledby="intro-name">
       <div className="wrap hero">
         <div className="intro">
-          <div className="availability"><span /> Available for work</div>
-          <h1 id="intro-name">Sushant{' '}<br />Gautam<span>.</span></h1>
-          <p className="role">
-            <Typewriter text="Aspiring Full Stack Developer and AI Engineer" />
-          </p>
+          <div className="availability">
+            <span /> Sushant Gautam · Kathmandu
+          </div>
+          <h1 id="intro-name">
+            Full-stack developer<span>.</span>
+          </h1>
+          <p className="role">Building tools people can trust.</p>
           <p className="intro-copy">
-            Computer engineering student building full-stack applications and practical AI features with React, Django, and Python.
+            React interfaces, Python APIs, and practical language tools, from Nepali writing software to
+            campus workflows.
           </p>
           <div className="actions">
-            <a href="#gallery" className="button primary">View projects <ArrowDownRight /></a>
-            <button className="button" onClick={handleDownloadCV} type="button">Download CV <Download /></button>
+            <a href="#gallery" className="button primary">
+              Explore my work <ArrowDownRight />
+            </a>
+            <button className="button" onClick={handleDownloadCV} type="button">
+              Download résumé <Download />
+            </button>
           </div>
+          <p className="key-hint">Open to internships, junior roles, and freelance projects.</p>
+          <span role="status">{download}</span>
         </div>
         <div className="portrait-art">
           <div className="sun" aria-hidden="true" />
@@ -293,9 +327,18 @@ export default function Home() {
       <div className="wrap hero-foot">
         <NepalTime />
         <div className="inline-links">
-          <a href="https://github.com/sushant347" aria-label="GitHub"><Github /><span>GitHub</span></a>
-          <a href="https://www.instagram.com/sushantgautam258/" aria-label="Instagram"><Instagram /><span>Instagram</span></a>
-          <a href={contactEmailLink} aria-label="Email"><Mail /><span>Email</span></a>
+          <a href="https://github.com/sushant347" aria-label="GitHub">
+            <Github />
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.instagram.com/sushantgautam258/" aria-label="Instagram">
+            <Instagram />
+            <span>Instagram</span>
+          </a>
+          <a href={contactEmailLink} aria-label="Email">
+            <Mail />
+            <span>Email</span>
+          </a>
         </div>
       </div>
     </section>
