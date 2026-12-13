@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { contactEmailLink } from '../contactDetails';
+import { gmailComposeLink } from '../contactDetails';
 
 const stories = {
   LipiAI: [
@@ -8,7 +8,7 @@ const stories = {
     'The suggestions belong to the active cell. The writer chooses which spelling goes into the workbook.',
   ],
   'Campus Service Hub': [
-    'See exactly what students will see before a menu change goes live.',
+    'Bring student requests, academic records, and campus updates into one portal.',
     'The administrator dashboard brings complaint counts and campus activity into one view.',
   ],
   CIIS: [
@@ -120,10 +120,7 @@ export function ProjectStory({ project }) {
       <aside className="project-enquiry">
         <h2>{question}</h2>
         <p>{offer}</p>
-        <a
-          className="button primary"
-          href={contactEmailLink + '?subject=' + encodeURIComponent('Project enquiry inspired by ' + c.name)}
-        >
+        <a className="button primary" href={gmailComposeLink('Project enquiry inspired by ' + c.name)}>
           Discuss my project <ArrowRight />
         </a>
       </aside>
