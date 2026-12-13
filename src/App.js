@@ -5,7 +5,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Gallery from './pages/Gallery';
+import { ProjectStory } from './components/FeaturedProject';
+import Gallery, { featuredProjects } from './pages/Gallery';
 import About from './pages/About';
 import Services from './pages/Services';
 import Skills from './pages/Skills';
@@ -14,9 +15,33 @@ import Contact from './pages/Contact';
 import './App.css';
 
 export default function App() {
+  const query = new URLSearchParams(window.location.search);
+  const project = featuredProjects.find(
+    (p) => p.caseStudy.name.toLowerCase().replaceAll(' ', '-') === query.get('project'),
+  );
+  const archive = query.get('archive');
+  if (project || archive)
+    return (
+      <ThemeProvider>
+        <main className="wrap story-page">
+          <a className="text-link" href="/#gallery">
+            ← Back to portfolio
+          </a>
+          {project ? (
+            <ProjectStory project={project} />
+          ) : archive === 'certificates' ? (
+            <Certificates all />
+          ) : (
+            <Gallery archive />
+          )}
+        </main>
+      </ThemeProvider>
+    );
   return (
     <ThemeProvider>
-      <a className="skip-link" href="#gallery">Skip to projects</a>
+      <a className="skip-link" href="#gallery">
+        Skip to projects
+      </a>
       <Navbar />
       <main>
         <Home />
