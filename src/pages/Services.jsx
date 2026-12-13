@@ -1,25 +1,38 @@
 import React from 'react';
-import { AppWindow, Database, TextSearch } from 'lucide-react';
-
-const services = [
-  [AppWindow, 'Web applications', 'React interfaces for tasks like managing orders, editing documents, and reviewing campus submissions.'],
-  [Database, 'APIs and databases', 'Django and FastAPI endpoints with role checks, relational data models, and tests for competing updates.'],
-  [TextSearch, 'Language and data tools', 'Nepali transliteration, text search, and movie recommendations that show how a result was selected.'],
-];
 
 export default function Services() {
   return (
     <section className="section" id="services">
-      <div className="wrap">
-        <h2>Services<span>.</span></h2>
-        <div className="service-list">
-          {services.map(([Icon, label, description]) => (
-            <article key={label}>
-              <Icon aria-hidden="true" />
-              <h3>{label}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
+      <div className="wrap split">
+        <div>
+          <h2>
+            Collaboration<span>.</span>
+          </h2>
+          <p className="education">
+            Campus Service Hub
+            <br />
+            Crimson College CMS · Team project
+          </p>
+        </div>
+        <div className="story">
+          <p>
+            Our team built a portal for students, faculty, and campus administrators. I worked on the admin
+            editor and dashboard.
+          </p>
+          <p>
+            I connected the React menu preview to the same role checks the server uses for published menus.
+            That lets an administrator see what a student will see before a change goes live.
+          </p>
+          <p>
+            I also made dashboard panels load independently. If one request fails, staff can still use the
+            other reports.
+          </p>
+          <div className="inline-links">
+            <a href="/?project=campus-service-hub">Read the case study →</a>
+            <a href="https://github.com/sushant347/Crimson-College-CMS/tree/main/frontend">
+              Frontend code ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>

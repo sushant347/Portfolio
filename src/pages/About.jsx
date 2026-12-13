@@ -9,9 +9,9 @@ export default function About() {
           <p className="education">B.E. in Computer Engineering<br />Himalaya Engineering College<br />Lalitpur, Nepal · Class of 2027 (expected)</p>
         </div>
         <div className="story">
-          <p>I’m interested in what happens between a suggestion on screen and the moment someone decides to trust it.</p>
-          <p>In LipiAI, that means giving writers a choice when a Nepali word has several possible spellings. In Campus Service Hub, it means letting administrators see a student’s menu before publishing a change.</p>
-          <p>I study computer engineering in Nepal and I’m looking for opportunities in full-stack development and applied machine learning.</p>
+          <p>I’m Sushant Gautam, a computer engineering student in Lalitpur, Nepal. I build web applications with React, Python, and SQL.</p>
+          <p>I like working on both sides of an interface. In Campus Service Hub, I built the editor administrators use to preview menus before publishing them. In CineMatch, I worked on how movie descriptions and viewer preferences shape recommendations.</p>
+          <p>I also build tools for writing in Nepali. With LipiAI, I wanted people to choose a spelling without leaving their spreadsheet.</p>
         </div>
       </div>
     </section>
