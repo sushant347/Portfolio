@@ -178,7 +178,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
     canvas.addEventListener('webglcontextlost', handleFailure);
     const pace = () => {
       if (Number.isFinite(video.duration))
-        video.playbackRate = Math.min(16, Math.max(0.25, video.duration / 3.2));
+        video.playbackRate = Math.min(16, Math.max(0.25, video.duration / 4.5));
     };
     video.addEventListener('loadedmetadata', pace);
     pace();
@@ -301,12 +301,13 @@ export default function Home() {
             <span /> Sushant Gautam · Kathmandu
           </div>
           <h1 id="intro-name">
-            Full-stack developer<span>.</span>
+            Aspiring
+            <br /> AI Engineer<span>.</span>
           </h1>
-          <p className="role">Building tools people can trust.</p>
+          <p className="role">Applied machine learning and full-stack development.</p>
           <p className="intro-copy">
-            React interfaces, Python APIs, and practical language tools, from Nepali writing software to
-            campus workflows.
+            I build software that helps people write in Nepali, find movies they’ll enjoy, and trace extracted
+            text back to its source.
           </p>
           <div className="actions">
             <a href="#gallery" className="button primary">

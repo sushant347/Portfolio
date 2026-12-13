@@ -202,12 +202,12 @@ export function downloadCv() {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   setText(ACCENT);
-  doc.text('Full Stack Developer  |  Applied Machine Learning  |  Computer Engineering Student', LEFT, y);
+  doc.text('Aspiring AI Engineer  |  Full-Stack Developer  |  Computer Engineering Student', LEFT, y);
   y += 9;
 
   addHeading('Professional Summary');
   addParagraph(
-    'Computer engineering student and full-stack developer focused on applied machine learning and Nepali-language software. Builds React interfaces and Python/Django APIs for projects including Nepali transliteration, hybrid movie recommendations, and a prototype for reviewing evidence.'
+    'Computer engineering student focused on applied machine learning and full-stack development. Built a hybrid movie recommender, Nepali writing tools, and an OCR prototype that links extracted text to source documents. Works with Python, scikit-learn, Django, and React.'
   );
 
   addHeading('Technical Skills');
