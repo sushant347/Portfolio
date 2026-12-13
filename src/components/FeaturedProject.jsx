@@ -19,6 +19,11 @@ export default function FeaturedProject({ project }) {
         <p className="text-xs font-semibold text-[var(--text-secondary)]">{caseStudy.status}</p>
         <h3 className="mt-2 text-xl font-bold text-[var(--text-primary)]">{caseStudy.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{caseStudy.summary}</p>
+        {caseStudy.note && (
+          <p className="mt-3 border-l-2 border-[var(--border-color)] pl-3 text-sm leading-relaxed text-[var(--text-primary)]">
+            {caseStudy.note}
+          </p>
+        )}
         <p className="mt-4 text-xs font-medium leading-relaxed text-[var(--text-secondary)]">
           {project.tech.join(' · ')}
         </p>

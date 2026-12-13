@@ -36,8 +36,8 @@ const STAGES = [
     iconColor: "#4aa3c7",
     title: "Build",
     tag: "Full-stack development",
-    desc: "React frontends and Django or FastAPI backends are built in reviewable increments.",
-    points: ["React", "Next.js", "Django REST"],
+    desc: "I build React interfaces and define the API contracts and permissions they depend on.",
+    points: ["React", "Django REST", "FastAPI"],
     pos: { x: 500, y: 150 },
     posM: { x: 110, y: 390 },
   },
@@ -46,19 +46,19 @@ const STAGES = [
     icon: SiOpenai,
     iconColor: "#0f8b6b",
     title: "Integrate AI",
-    tag: "Where it adds value",
-    desc: "RAG flows, LLM features, and applied ML are added only when they improve the product.",
-    points: ["LangChain", "Vector DBs", "LLM APIs"],
+    tag: "Language and data features",
+    desc: "I’ve built movie recommendations with collaborative filtering and TF-IDF, and a Nepali typing tool with a local lexicon.",
+    points: ["Collaborative filtering", "TF-IDF", "Transliteration"],
     pos: { x: 700, y: 60 },
     posM: { x: 190, y: 540 },
   },
   {
     id: "05",
     icon: Activity,
-    title: "Test & Optimize",
-    tag: "Before launch",
-    desc: "Performance passes, QA checks, and Core Web Vitals work happen before shipping.",
-    points: ["Lighthouse", "Load testing", "SEO audit"],
+    title: "Test",
+    tag: "API and interface checks",
+    desc: "I test workflows such as Word and Excel import in LipiAI and what happens when a campus publishing draft conflicts with a newer version.",
+    points: ["API tests", "Component tests", "File import tests"],
     pos: { x: 900, y: 150 },
     posM: { x: 110, y: 690 },
   },
@@ -66,10 +66,10 @@ const STAGES = [
     id: "06",
     icon: Cloud,
     iconColor: "#2f99d3",
-    title: "Deploy & Support",
-    tag: "Ship and keep it healthy",
-    desc: "CI/CD, hosting, and monitoring are set up so the app stays stable after launch.",
-    points: ["Vercel", "Render", "CI/CD"],
+    title: "Package & Deploy",
+    tag: "Web and desktop builds",
+    desc: "This portfolio is hosted on Vercel. LipiAI packages its React interface and local Django service in a Windows desktop build.",
+    points: ["Vercel", "Electron", "Windows packaging"],
     pos: { x: 1100, y: 110 },
     posM: { x: 190, y: 840 },
   },
@@ -644,7 +644,7 @@ export default function Services() {
           </h2>
 
           <h2 className="svc-heading">
-            From <em>idea</em> to production, one clear pipeline.
+            How I <em>build</em> web and desktop applications
           </h2>
 
           

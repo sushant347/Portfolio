@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Instagram, Mail, Phone, ExternalLink, Download } from 'lucide-react';
+import { Github, Instagram, Mail, Phone, ArrowRight, Download } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import mePhoto from '../components/images/MePhotoo.webp';
 import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
@@ -200,7 +200,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
       className={`relative max-w-full lg:h-full${cropWalkingFrame ? ' hero-walk-crop' : ''}`}
       style={cropWalkingFrame ? { '--hero-walk-scale': LIGHT_WALK_SCALE } : undefined}
     >
-      <div aria-hidden="true" className="aspect-[908/1349] w-[210px] max-w-full sm:w-[300px] lg:h-[98%] lg:w-auto" />
+      <div aria-hidden="true" className="aspect-[908/1349] w-[132px] max-w-full sm:w-[180px] lg:h-[98%] lg:w-auto" />
       <img
         src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
         alt="Sushant Gautam"
@@ -293,15 +293,6 @@ const Home = () => {
     { icon: Phone,     url: 'tel:+9779869465432',                               label: 'Phone'     },
   ];
 
-  const handleNavClick = (e, path) => {
-    e.preventDefault();
-    const el = document.getElementById(path.substring(1));
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  };
-
   const handleDownloadCV = async () => {
     const { downloadCv } = await import('../downloadCv');
     downloadCv();
@@ -317,77 +308,41 @@ const Home = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 lg:h-full">
         <div className="flex flex-col lg:flex-row lg:h-full">
 
-          {/* ══ RIGHT: PHOTO — order-1 on mobile so it appears at top ══ */}
-          <div
-            className="order-1 lg:order-2 w-full lg:w-[44%] flex items-end justify-center lg:justify-end pt-10 lg:pt-0 lg:h-full relative"
-          >
-            <HeroPortrait />
-          </div>
-
-          {/* ══ LEFT: TEXT — order-2 on mobile so it appears below photo ══ */}
-          <div className="order-2 lg:order-1 w-full lg:w-[56%] flex flex-col justify-center items-center lg:items-start text-center lg:text-left pt-3 pb-12 lg:py-0 gap-5 lg:gap-6">
-
-            {/* Badge */}
-            <div
-              data-aos="fade-down"
-              data-aos-delay="100"
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase"
-              style={{
-                background: 'rgba(34, 197, 94, 0.12)',
-                color: '#16a34a',
-                border: '1px solid rgba(34, 197, 94, 0.28)',
-              }}
-            >
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#22c55e' }} />
-              Available for Work
+          <div className="flex w-full flex-col items-start justify-center gap-4 pt-7 lg:w-[56%] lg:gap-6 lg:py-0">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--text-primary)]">
+              Sushant <span className="text-[var(--accent-color)]">Gautam</span>
+            </h1>
+            <div className="max-w-xl space-y-2">
+              <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[var(--text-primary)]">
+                Computer engineering student
+              </p>
+              <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+                I build React and Python applications. In LipiAI, typing <span className="font-medium">namaste</span> gives you{' '}
+                <span lang="ne" className="font-medium">नमस्ते</span> in a document or spreadsheet.
+              </p>
             </div>
 
-            {/* Name */}
-            <div data-aos="fade-right" data-aos-delay="150">
-              <h1
-                className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05]"
-                style={{ color: 'var(--text-primary)' }}
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <a
+                href="#gallery"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--text-primary)] px-3.5 text-sm font-bold text-[var(--bg-primary)] hover:opacity-90 sm:px-6"
               >
-                Sushant <span style={{ color: 'var(--accent-color)' }}>Gautam</span>
-              </h1>
-            </div>
-
-            <p
-              className="max-w-xl text-lg sm:text-xl md:text-2xl leading-relaxed font-semibold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Computer engineering student building full-stack applications and practical AI features with React, Django, and Python.
-            </p>
-
-            {/* Buttons */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="500"
-              className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-center lg:justify-start"
-            >
-              <button
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-bold text-white transition-all duration-300 hover:scale-105 hover:brightness-110 active:scale-95 w-full sm:w-auto"
-                style={{ background: 'var(--accent-color)', boxShadow: '0 12px 26px -18px var(--shadow-color)' }}
-              >
-                Contact Me <ExternalLink size={16} />
-              </button>
+                View projects <ArrowRight size={16} aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 onClick={handleDownloadCV}
-                className="flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-bold transition-all duration-300 hover:bg-[var(--bg-secondary)] hover:scale-105 active:scale-95 w-full sm:w-auto"
-                style={{ border: '2px solid var(--border-color)', color: 'var(--text-primary)' }}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[var(--border-color)] px-3.5 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] sm:px-6"
               >
-                Download CV <Download size={16} />
+                Download CV <Download size={16} aria-hidden="true" />
               </button>
+              <a href="#contact" className="inline-flex min-h-11 items-center px-2.5 text-sm font-semibold text-[var(--text-primary)] underline underline-offset-4">
+                Contact
+              </a>
             </div>
 
             {/* Social Links */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="600"
-              className="flex items-center gap-4 justify-center lg:justify-start"
-            >
+            <div className="flex items-center gap-3">
               {socialLinks.map((s) => {
                 const Icon = s.icon;
                 return (
@@ -407,6 +362,9 @@ const Home = () => {
 
           </div>
 
+          <div className="relative flex w-full items-end justify-center pt-4 lg:h-full lg:w-[44%] lg:justify-end lg:pt-0">
+            <HeroPortrait />
+          </div>
         </div>
       </div>
 

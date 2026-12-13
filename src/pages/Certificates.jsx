@@ -37,7 +37,7 @@ const certificates = [
     issuer: 'DeepLearning.AI · Stanford Online',
     date: 'Sep 2026',
     description:
-      'Advanced machine learning course covering neural networks, practical model training, machine learning best practices, and decision-making techniques for building reliable predictive systems.',
+      'Covers neural networks, model training and evaluation, decision trees, and ensemble methods.',
     skills: ['Neural Networks', 'Machine Learning', 'Model Training', 'Decision Trees', 'Best Practices'],
     verify: 'https://coursera.org/verify/YZBDKDV5VOGO',
     certificate: '/certificates/advanced-learning-algorithms-deeplearning-stanford.pdf',

@@ -23,7 +23,7 @@ const featuredProjects = [
     caseStudy: {
       name: 'LipiAI',
       status: 'Independent project · Windows desktop build',
-      summary: 'Type Nepali in Roman script, pick a Devanagari suggestion, and keep editing in Word and Excel workflows.',
+      summary: 'Type Nepali in Roman script, choose a Devanagari spelling, and save your work as a Word document or Excel workbook.',
       evidence: 'https://github.com/sushant347/nepali-transliteration-excel-tool#readme',
       evidenceLabel: 'Verification and file-format limits',
       sections: [
@@ -59,14 +59,16 @@ const featuredProjects = [
     imageAlt: 'CIIS investigation workspace with evidence records and case actions',
     caseStudy: {
       name: 'CIIS',
-      status: 'Forensics project · local setup',
-      summary: 'Turns screenshots, chat exports, and receipts into a report whose findings can be checked against the evidence.',
+      status: 'Investigation-support prototype · local setup',
+      summary: 'Extracts text from screenshots, chat exports, and receipts, then organizes it into a timeline with links to the original evidence.',
+      note: 'For human review only. The prototype has no documented field validation. Its scores cannot establish identity, guilt, or grounds for enforcement.',
       evidence: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System#readme',
       evidenceLabel: 'Pipeline architecture and test notes',
       sections: [
         ['My contribution', 'I built the evidence-processing pipeline that links OCR and entity extraction to case timelines, relationship analysis, and report generation.'],
-        ['Engineering decision', 'Scoring rules are deterministic, and findings retain a written justification and a link to the evidence. The optional retrieval assistant checks its citations against stored case sources before returning an answer.'],
-        ['Testing and limits', 'Automated checks cover extraction, correlation, reports, and the API. Routine CI uses OCR test doubles for repeatability, with the PaddleOCR integration checked separately. These tests establish software behavior, and accuracy on real cases still needs separate evaluation.'],
+        ['How prioritization works', 'Explicit rules turn observed signals into review priorities. Each score retains a written reason and a source reference. Those priorities have no calibrated probability of wrongdoing.'],
+        ['Testing and uncertainty', 'Tests cover extraction, correlation, reports, and the API. Routine CI uses controlled OCR outputs, with PaddleOCR integration checked separately. Partial runs show warnings, and inferred or unresolved links need review. OCR errors and coincidental matches can cause false positives.'],
+        ['Required human review', 'Reviewers should check the original records, corroborate any links with independent evidence, and record what remains uncertain before acting on a finding. Keep scores and generated summaries out of decisions about identity, guilt, or enforcement.'],
       ],
     },
   },
@@ -78,7 +80,7 @@ const otherProjects = [
     category: 'AI / Recommendation System',
     tab: 'AI & ML',
     description:
-      'Full-stack movie recommendation platform using collaborative filtering, TF-IDF content matching, and popularity-based ranking with explainable results.',
+      'Ranks movies using collaborative filtering, TF-IDF text similarity, and a popularity baseline. The React interface shows why each recommendation appears.',
     tech: ['React', 'Django', 'PostgreSQL', 'NLP', 'ALS'],
     github: 'https://github.com/sushant347/CineMatch',
     image: cinematchImg,
@@ -99,7 +101,7 @@ const otherProjects = [
     category: 'AI / NLP Web App',
     tab: 'AI & ML',
     description:
-      'CineScope Intelligence analyzes movie reviews and returns sentiment insights with confidence scores, explainability output, and aspect-level analysis.',
+      'Labels sentiment in movie reviews and shows which aspects of a review the analysis refers to.',
     tech: ['React', 'Django', 'PostgreSQL', 'BERT NLP', 'Logistic Regression', 'SVM', 'VADER'],
     github: 'https://github.com/sushant347/CineScope-Intelligence',
     image: cinescopeImg,
@@ -109,7 +111,7 @@ const otherProjects = [
     category: 'AI / NLP Dashboard',
     tab: 'AI & ML',
     description:
-      'AI-powered Nepali news dashboard that aggregates sources, generates concise Nepali summaries, analyzes sentiment, tracks trends, and serves results via API.',
+      'Collects articles from multiple Nepali news sources, generates Nepali summaries, and exposes sentiment and topic trends through a Django REST API.',
     tech: ['React', 'Django REST', 'PostgreSQL', 'NLP', 'Sentiment Analysis'],
     github: 'https://github.com/sushant347/Nepali-News-Summarizer',
     image: nepaliNewsImg,
@@ -119,7 +121,7 @@ const otherProjects = [
     category: 'AI / FinTech Web App',
     tab: 'AI & ML',
     description:
-      'AI-powered personal finance application that classifies expenses using NLP, forecasts spending trends, and provides practical savings insights.',
+      'Uses transaction descriptions to categorize expenses and past spending to forecast spending trends.',
     tech: ['React', 'Django', 'Scikit-learn', 'NLP', 'PostgreSQL'],
     github: 'https://github.com/sushant347/Smart-Expense-Analyzer-with-ML-NLP-Django-React-',
     image: kharchiImg,

@@ -207,7 +207,7 @@ export function downloadCv() {
 
   addHeading('Professional Summary');
   addParagraph(
-    'Computer engineering student and full-stack developer focused on applied machine learning and Nepali-language software. Builds React interfaces and Python/Django APIs, with work ranging from live Nepali transliteration in documents and spreadsheets to hybrid movie recommendations and forensic reports that trace findings back to source evidence.'
+    'Computer engineering student and full-stack developer focused on applied machine learning and Nepali-language software. Builds React interfaces and Python/Django APIs for projects including Nepali transliteration, hybrid movie recommendations, and a prototype for reviewing evidence.'
   );
 
   addHeading('Technical Skills');
@@ -243,7 +243,7 @@ export function downloadCv() {
     { label: 'GitHub', url: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System' },
   ]);
   addBullet('Built a pipeline that extracts entities from screenshots, chat exports, and receipts using OCR.');
-  addBullet('Generated case timelines and risk scores with references to the underlying evidence.');
+  addBullet('Prototyped evidence-linked timelines and rule-based review priorities for human verification.');
   y += 2;
 
   addEntry('CineMatch - Movie Recommendation System', '2026');

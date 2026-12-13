@@ -75,13 +75,13 @@ function App() {
           <Suspense fallback={<section className="section-shell" aria-hidden="true" />}>
             <Skills />
           </Suspense>
-          <Suspense fallback={<section className="section-shell" aria-hidden="true" />}>
+          <Suspense fallback={<section id="gallery" className="section-shell" aria-hidden="true" />}>
             <Gallery />
           </Suspense>
           <Suspense fallback={<section className="section-shell" aria-hidden="true" />}>
             <Certificates />
           </Suspense>
-          <Suspense fallback={<section className="section-shell" aria-hidden="true" />}>
+          <Suspense fallback={<section id="contact" className="section-shell" aria-hidden="true" />}>
             <Contact />
           </Suspense>
         </main>

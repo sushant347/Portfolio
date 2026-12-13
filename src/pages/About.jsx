@@ -10,7 +10,7 @@ const About = () => {
     >
       <div className="relative z-10 max-w-7xl mx-auto space-y-16">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div data-aos="fade-right" className="relative">
+          <div data-aos="fade-right" className="relative hidden lg:block">
             <div
               className="relative rounded-3xl overflow-hidden border"
               style={{ borderColor: 'var(--border-color)' }}
