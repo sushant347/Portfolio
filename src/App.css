@@ -356,3 +356,52 @@ figcaption,.sample label { font-family:var(--mono); font-size:.84rem; }
 }
 .project-enquiry .button { display: inline-flex; margin-top: 12px; }
 .story-page .project-enquiry h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+/* The keycap sits above a darker switch housing and moves when pressed. */
+.keyboard {
+  padding: 20px 18px 25px;
+  gap: 12px 10px;
+  border-radius: 18px;
+  box-shadow: inset 0 1px 1px #ffffff80, inset 0 -4px 0 #0002, 0 18px 32px -24px #0008;
+}
+.keyboard button, .keyboard button:hover, .keyboard button:active, .keyboard button[aria-pressed=true] {
+  position: relative;
+  min-height: 80px;
+  border-radius: 9px;
+  background: #55534f;
+  box-shadow: 0 2px 2px #0004;
+}
+.keyboard button:is(:hover, :focus-visible, :active, [aria-pressed=true]) {
+  background: color-mix(in srgb, var(--glow) 58%, #24232c);
+}
+.keyboard .keycap {
+  margin: 2px 3px 0;
+  min-width: 0;
+  border-radius: 7px;
+  transform: translateY(-5px);
+  box-shadow: inset 0 2px 1px #ffffffd0, inset 2px 0 2px #ffffff50,
+              inset -2px -2px 3px #0002, 0 4px 0 #3335, 0 5px 3px #0003;
+}
+[data-theme="dark"] .keyboard .keycap {
+  box-shadow: inset 0 2px 1px #ffffff26, inset 2px 0 2px #ffffff0a,
+              inset -2px -2px 3px #0006, 0 4px 0 #06090eb3, 0 5px 3px #0006;
+}
+.keyboard button:is(:hover, :focus-visible, :active, [aria-pressed=true]) .keycap {
+  background: var(--glow);
+  color: #101525;
+  box-shadow: inset 0 2px 1px #ffffffb3, inset -2px -2px 3px #0003,
+              0 4px 0 #0004, 0 0 16px color-mix(in srgb, var(--glow) 45%, transparent);
+}
+.keyboard button:hover .keycap, .keyboard button:focus-visible .keycap { transform: translateY(-6px); }
+.keyboard button:active .keycap {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 3px #0003, 0 1px 1px #0003;
+}
+@media (max-width: 640px) {
+  .keyboard { padding: 16px 12px 20px; gap: 11px 8px; }
+  .keyboard button, .keyboard button:hover, .keyboard button:active, .keyboard button[aria-pressed=true] { min-height: 72px; }
+  .keyboard button:last-child { min-height: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyboard .keycap, .keyboard button:hover .keycap, .keyboard button:focus-visible .keycap, .keyboard button:active .keycap { transform: none; }
+}
+
