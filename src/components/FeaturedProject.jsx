@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { contactEmailLink } from '../contactDetails';
 
 const stories = {
   LipiAI: [
-    'One Roman spelling can stand for more than one Nepali word.',
+    'Write in Nepali without switching between a spreadsheet and a typing tool.',
     'The suggestions belong to the active cell. The writer chooses which spelling goes into the workbook.',
   ],
   'Campus Service Hub': [
-    'A menu change for students can accidentally hide a link that staff still need.',
+    'See exactly what students will see before a menu change goes live.',
     'The administrator dashboard brings complaint counts and campus activity into one view.',
   ],
   CIIS: [
-    'When evidence is scattered across files, it is hard to check where a timeline entry came from.',
+    'Trace a timeline entry back to the receipt or chat it came from.',
     'Each row represents a case. Open the case before reviewing its evidence and processing status.',
   ],
 };
@@ -47,7 +48,21 @@ function WritingSample() {
 }
 export function ProjectStory({ project }) {
   const { caseStudy: c } = project;
-  const [problem, caption] = stories[c.name];
+  const [headline, caption] = stories[c.name];
+  const [question, offer] = {
+    LipiAI: [
+      'Does your team copy the same text between tools?',
+      'Send me an example of the file you start with and the format you need. I can build an editor that keeps language suggestions, review, and export in one place.',
+    ],
+    'Campus Service Hub': [
+      'Do small updates keep landing in your developer queue?',
+      'Tell me who needs to edit, approve, and publish changes. I can build a dashboard with role-based previews, version history, and a way to undo mistakes.',
+    ],
+    CIIS: [
+      'Does your team check extracted data by hand?',
+      'I can build a review screen that pairs extracted fields with their source documents and flags uncertain matches. Tell me which fields your team spends the most time checking.',
+    ],
+  }[c.name];
   React.useEffect(() => {
     document.title = c.name + ' | Sushant Gautam';
   }, [c.name]);
@@ -70,11 +85,11 @@ export function ProjectStory({ project }) {
     <article>
       <p className="eyebrow">{c.status}</p>
       <h1>{c.name}</h1>
-      <h2>{problem}</h2>
+      <h2>{headline}</h2>
       <p>{c.summary}</p>
       <p className="eyebrow">{project.tech.join(' · ')}</p>
       <div className="inline-links">
-        <a href="#demo">View walkthrough ↓</a>
+        <a href="#demo">See the interface ↓</a>
         <a href={project.github}>Source ↗</a>
         {project.frontend && <a href={project.frontend}>Frontend ↗</a>}
       </div>
@@ -102,6 +117,16 @@ export function ProjectStory({ project }) {
       <a className="text-link" href={c.evidence}>
         {c.evidenceLabel} ↗
       </a>
+      <aside className="project-enquiry">
+        <h2>{question}</h2>
+        <p>{offer}</p>
+        <a
+          className="button primary"
+          href={contactEmailLink + '?subject=' + encodeURIComponent('Project enquiry inspired by ' + c.name)}
+        >
+          Discuss my project <ArrowRight />
+        </a>
+      </aside>
     </article>
   );
 }

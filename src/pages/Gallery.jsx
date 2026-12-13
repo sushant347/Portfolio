@@ -25,7 +25,7 @@ export const featuredProjects = [
       name: 'LipiAI',
       status: 'Independent project · Windows',
       summary:
-        'LipiAI converts Romanized Nepali to Devanagari. Writers can review alternative spellings and export Word or Excel files.',
+        'I built a Nepali writing workspace where people type in Roman letters, choose a Devanagari spelling, and export their work to Word or Excel.',
       evidence: 'https://github.com/sushant347/nepali-transliteration-excel-tool#readme',
       evidenceLabel: 'Verification and file-format limits',
       sections: [
@@ -58,7 +58,7 @@ export const featuredProjects = [
       name: 'Campus Service Hub',
       status: 'Team project · local demo',
       summary:
-        'Campus administrators can edit menus, preview what each student or staff member will see, and restore a previous version.',
+        'I built an editor that lets campus staff preview a menu as a student or teacher, publish it, and roll back a change themselves.',
       evidence: 'https://github.com/sushant347/Crimson-College-CMS/blob/main/docs/CMS-REVIEW.md',
       evidenceLabel: 'Engineering review and test notes',
       sections: [
@@ -90,7 +90,7 @@ export const featuredProjects = [
       name: 'CIIS',
       status: 'Investigation support · prototype',
       summary:
-        'Organizes chats and receipts into a timeline for human review. Scores cannot establish identity or guilt.',
+        'I built a prototype that turns scattered chats and receipts into a timeline. Reviewers can open the original record behind each entry. Scores cannot establish guilt.',
       evidence: 'https://github.com/sushant347/Cybercrime-Investigation-Intelligence-System#readme',
       evidenceLabel: 'Pipeline architecture and test notes',
       sections: [
