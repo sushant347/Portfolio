@@ -234,7 +234,7 @@ export function downloadCv() {
   addSubline('React, Bootstrap, FastAPI, SQLAlchemy, MySQL', [
     { label: 'GitHub', url: 'https://github.com/sushant347/Crimson-College-CMS' },
   ]);
-  addBullet('Developed a role-based campus portal for academics, complaints, events, and notices.');
+  addBullet('Independently built the Crimson College CMS demo, including the React UI, FastAPI backend, and MySQL schema.');
   addBullet('Built admin tools to preview menus by role, publish drafts, and restore earlier releases.');
   y += 2;
 

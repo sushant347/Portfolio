@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import Carousel from '../components/Carousel';
 import FeaturedProject from '../components/FeaturedProject';
 import urbanwaveImg from '../components/images/Urbanwave.png';
 import electronestImg from '../components/images/Electronest.png';
@@ -56,15 +55,15 @@ export const featuredProjects = [
     imageAlt: 'Campus Service Hub admin dashboard showing complaint trends and campus activity',
     caseStudy: {
       name: 'Campus Service Hub',
-      status: 'Team project · local demo',
+      status: 'Solo project · full-stack demo',
       summary:
-        'I built an editor that lets campus staff preview a menu as a student or teacher, publish it, and roll back a change themselves.',
+        'I built the Crimson College management system demo from the database to the dashboard. Students, faculty, and administrators use one portal for attendance, complaints, notices, and events.',
       evidence: 'https://github.com/sushant347/Crimson-College-CMS/blob/main/docs/CMS-REVIEW.md',
       evidenceLabel: 'Engineering review and test notes',
       sections: [
         [
-          'My part in the team',
-          'I built the branding and navigation editor, the release comparison screen, and the dashboard panels. Each panel loads separately so a failed request leaves the other reports usable.',
+          'What I built independently',
+          'I designed the MySQL data model, built the FastAPI endpoints, and developed the React interface. For example, a student can submit a complaint, staff can update its status, and administrators can review trends. The API checks roles and record ownership on each request.',
         ],
         [
           'From draft to release',
@@ -244,18 +243,20 @@ export default function Gallery({ archive = false }) {
               </div>
             </div>
             <p role="status">{filtered.length} projects</p>
-            <Carousel label="Other projects" key={activeTab}>
+            <div className="featured-grid archive-grid">
               {filtered.map((project) => (
-                <article key={project.title} className="project-row">
-                  <img
-                    src={project.image}
-                    alt={project.title + ' interface'}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div>
+                <article key={project.title} className="featured">
+                  <a className="feature-screen" href={project.live || project.github}>
+                    <img
+                      src={project.image}
+                      alt={project.title + ' interface'}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <div className="feature-body">
                     <p className="eyebrow">{project.category}</p>
-                    <h4>{project.title}</h4>
+                    <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <p className="stack">{project.tech.join(' · ')}</p>
                     <div className="inline-links">
@@ -271,7 +272,7 @@ export default function Gallery({ archive = false }) {
                   </div>
                 </article>
               ))}
-            </Carousel>
+            </div>
           </>
         )}
       </div>
