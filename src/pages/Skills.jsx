@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { FaPython, FaReact, FaJs, FaGitAlt } from 'react-icons/fa';
-import { SiDjango, SiFastapi, SiPostgresql, SiScikitlearn, SiMysql } from 'react-icons/si';
-import { TextSearch } from 'lucide-react';
+import { SiDjango, SiFastapi, SiPostgresql, SiScikitlearn, SiMysql, SiElectron } from 'react-icons/si';
+import { TextSearch, ScanText, BookOpen } from 'lucide-react';
 
 const skills = [
   [
     FaPython,
     'Python',
     'I use Python to extract text from documents and build timelines in CIIS.',
-    '/?project=ciis',
+    '/projects/ciis/',
     '#419cff',
   ],
   [
@@ -29,28 +29,28 @@ const skills = [
     SiFastapi,
     'FastAPI',
     'I use FastAPI to check campus roles and keep drafts separate from published settings.',
-    '/?project=campus-service-hub',
+    '/projects/campus-service-hub/',
     '#15d5b2',
   ],
   [
     SiDjango,
     'Django',
     'I built Django REST endpoints to import and export Word and Excel files in LipiAI.',
-    '/?project=lipiai',
+    '/projects/lipiai/',
     '#55ce69',
   ],
   [
     FaReact,
     'React',
     'I built the Campus Service Hub editor and its preview for each campus role.',
-    '/?project=campus-service-hub',
+    '/projects/campus-service-hub/',
     '#37daff',
   ],
   [
     FaJs,
     'JavaScript',
     'I wrote spreadsheet controls, keyboard navigation, and local draft recovery for LipiAI.',
-    '/?project=lipiai',
+    '/projects/lipiai/',
     '#ffcc26',
   ],
   [
@@ -64,7 +64,7 @@ const skills = [
     SiMysql,
     'MySQL',
     'Campus Service Hub uses MySQL with SQLAlchemy models and Alembic migrations.',
-    '/?project=campus-service-hub',
+    '/projects/campus-service-hub/',
     '#fa78b2',
   ],
   [
@@ -73,6 +73,27 @@ const skills = [
     'I use Git to track changes across the React editor and Python API in Campus Service Hub.',
     'https://github.com/sushant347/Crimson-College-CMS/commits/main/',
     '#ff614a',
+  ],
+  [
+    SiElectron,
+    'Electron',
+    'LipiAI uses Electron to launch its React editor and Django service on Windows.',
+    '/projects/lipiai/',
+    '#79e5e5',
+  ],
+  [
+    ScanText,
+    'PaddleOCR',
+    'CIIS uses PaddleOCR to extract text from screenshots for human review.',
+    '/projects/ciis/',
+    '#ffa678',
+  ],
+  [
+    BookOpen,
+    'RAG / LangChain',
+    'I studied retrieval-augmented generation and LangChain in the IBM AI Agents course.',
+    '/certificates/fundamentals-ai-agents-rag-langchain-ibm-coursera.pdf',
+    '#b7dc74',
   ],
 ];
 
