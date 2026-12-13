@@ -116,7 +116,7 @@ export default function Certificates({ all = false }) {
           ))}
         </Carousel>
         {!all && (
-          <a className="text-link" href="/?archive=certificates">
+          <a className="text-link" href="/archive/certificates/">
             All certificates →
           </a>
         )}

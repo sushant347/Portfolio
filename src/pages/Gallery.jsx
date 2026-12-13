@@ -220,7 +220,7 @@ export default function Gallery({ archive = false }) {
               ))}
             </div>
 
-            <a className="text-link archive-link" href="/?archive=projects">
+            <a className="text-link archive-link" href="/archive/projects/">
               Browse the project archive →
             </a>
           </>

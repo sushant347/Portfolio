@@ -207,7 +207,7 @@ const HeroWalk = ({ theme, reduceMotion }) => {
         src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
         alt="Sushant Gautam"
         loading="eager"
-        fetchPriority="high"
+        fetchpriority="high"
         decoding="async"
         className={`hero-walk-frame select-none${showPortrait ? ' hero-walk-portrait' : ''}${hasFrame && !showPortrait ? ' opacity-0' : ''}`}
         draggable={false}

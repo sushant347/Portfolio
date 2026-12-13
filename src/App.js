@@ -14,12 +14,15 @@ import Certificates from './pages/Certificates';
 import Contact from './pages/Contact';
 import './App.css';
 
-export default function App() {
-  const query = new URLSearchParams(window.location.search);
+export default function App({ initialPath = '/' }) {
+  const pathname = typeof window === 'undefined' ? initialPath : window.location.pathname;
+  const query = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
+  const pathParts = pathname.split('/').filter(Boolean);
+  const projectSlug = pathParts[0] === 'projects' ? pathParts[1] : query.get('project');
   const project = featuredProjects.find(
-    (p) => p.caseStudy.name.toLowerCase().replaceAll(' ', '-') === query.get('project'),
+    (p) => p.caseStudy.name.toLowerCase().replaceAll(' ', '-') === projectSlug,
   );
-  const archive = query.get('archive');
+  const archive = pathParts[0] === 'archive' ? pathParts[1] : query.get('archive');
   if (project || archive)
     return (
       <ThemeProvider>

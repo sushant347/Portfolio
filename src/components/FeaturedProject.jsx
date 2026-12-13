@@ -130,7 +130,7 @@ export function ProjectStory({ project }) {
 
 export default function FeaturedProject({ project }) {
   const { caseStudy: c } = project;
-  const url = '/?project=' + c.name.toLowerCase().replaceAll(' ', '-');
+  const url = '/projects/' + c.name.toLowerCase().replaceAll(' ', '-') + '/';
   return (
     <article className="featured">
       <a href={url} className="feature-screen">

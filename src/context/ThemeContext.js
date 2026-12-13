@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useLayoutEffect } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect, useEffect } from 'react';
 
 const ThemeContext = createContext();
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
@@ -19,7 +20,7 @@ export const ThemeProvider = ({ children }) => {
     }
   });
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111827' : '#f8f7f3');
     try {
