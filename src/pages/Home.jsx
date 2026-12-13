@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Instagram, Mail, Phone, ArrowRight, Download } from 'lucide-react';
+import { Github, Instagram, Mail, ArrowDownRight, Download, MapPin } from 'lucide-react';
+import Typewriter from '../components/Typewriter';
 import { useTheme } from '../context/ThemeContext';
 import mePhoto from '../components/images/MePhotoo.webp';
 import whiteWalkingVideo from '../components/images/hero_walk_white.mp4';
@@ -197,10 +198,9 @@ const HeroWalk = ({ theme, reduceMotion }) => {
 
   return (
     <div
-      className={`relative max-w-full lg:h-full${cropWalkingFrame ? ' hero-walk-crop' : ''}`}
+      className={cropWalkingFrame ? 'portrait walk-crop' : 'portrait'}
       style={cropWalkingFrame ? { '--hero-walk-scale': LIGHT_WALK_SCALE } : undefined}
     >
-      <div aria-hidden="true" className="aspect-[908/1349] w-[132px] max-w-full sm:w-[180px] lg:h-[98%] lg:w-auto" />
       <img
         src={showPortrait ? mePhoto : isDark ? blackWalkingOpening : whiteWalkingOpening}
         alt="Sushant Gautam"
@@ -226,42 +226,6 @@ const HeroWalk = ({ theme, reduceMotion }) => {
           />
         </>
       )}
-      <style>{`
-        .hero-walk-frame {
-          position: absolute;
-          bottom: 0;
-          left: 50%;
-          width: auto;
-          max-width: none;
-          height: 100%;
-          transform: translateX(-50%);
-          pointer-events: none;
-        }
-        .hero-walk-crop {
-          --hero-walk-bottom-inset: 0px;
-          clip-path: inset(0 -100vw var(--hero-walk-bottom-inset));
-        }
-        .hero-walk-crop .hero-walk-frame {
-          bottom: var(--hero-walk-bottom-inset);
-          height: calc(100% - var(--hero-walk-bottom-inset));
-          max-width: calc(100% + 3rem);
-          object-fit: contain;
-          object-position: center bottom;
-          transform: translateX(-50%) scale(var(--hero-walk-scale));
-          transform-origin: top center;
-        }
-        @media (min-width: 1024px) {
-          .hero-walk-crop {
-            --hero-walk-bottom-inset: 5rem;
-          }
-        }
-        .hero-walk-portrait {
-          max-width: 100%;
-          height: 98%;
-          object-fit: contain;
-          object-position: bottom;
-        }
-      `}</style>
     </div>
   );
 };
@@ -285,91 +249,55 @@ const HeroPortrait = React.memo(function HeroPortrait() {
   return <HeroWalk key={`${theme}-${reduceMotion}`} theme={theme} reduceMotion={reduceMotion} />;
 });
 
-const Home = () => {
-  const socialLinks = [
-    { icon: Github,    url: 'https://github.com/sushant347',                    label: 'GitHub'    },
-    { icon: Instagram, url: 'https://www.instagram.com/sushantgautam258/',      label: 'Instagram' },
-    { icon: Mail,      url: contactEmailLink,              label: 'Email'     },
-    { icon: Phone,     url: 'tel:+9779869465432',                               label: 'Phone'     },
-  ];
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit',
+});
 
+function NepalTime() {
+  const [time, setTime] = useState(() => localTime.format(new Date()));
+  useEffect(() => {
+    const timer = window.setInterval(() => setTime(localTime.format(new Date())), 10000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <span className="location"><MapPin size={15} /> Kathmandu, Nepal <span>{time} NPT</span></span>;
+}
+
+export default function Home() {
   const handleDownloadCV = async () => {
     const { downloadCv } = await import('../downloadCv');
     downloadCv();
   };
 
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden lg:h-screen section-shell"
-      style={{ background: 'var(--bg-primary)' }}
-    >
-      {/* ── MAIN CONTAINER ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 lg:h-full">
-        <div className="flex flex-col lg:flex-row lg:h-full">
-
-          <div className="flex w-full flex-col items-start justify-center gap-4 pt-7 lg:w-[56%] lg:gap-6 lg:py-0">
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-[var(--text-primary)]">
-              Sushant <span className="text-[var(--accent-color)]">Gautam</span>
-            </h1>
-            <div className="max-w-xl space-y-2">
-              <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[var(--text-primary)]">
-                Computer engineering student
-              </p>
-              <p className="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-                I build React and Python applications. In LipiAI, typing <span className="font-medium">namaste</span> gives you{' '}
-                <span lang="ne" className="font-medium">नमस्ते</span> in a document or spreadsheet.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <a
-                href="#gallery"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--text-primary)] px-3.5 text-sm font-bold text-[var(--bg-primary)] hover:opacity-90 sm:px-6"
-              >
-                View projects <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={handleDownloadCV}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-[var(--border-color)] px-3.5 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--bg-secondary)] sm:px-6"
-              >
-                Download CV <Download size={16} aria-hidden="true" />
-              </button>
-              <a href="#contact" className="inline-flex min-h-11 items-center px-2.5 text-sm font-semibold text-[var(--text-primary)] underline underline-offset-4">
-                Contact
-              </a>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3">
-              {socialLinks.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <a
-                    key={s.label}
-                    href={s.url}
-                    target={s.url.startsWith('http') ? '_blank' : undefined}
-                    rel={s.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    aria-label={s.label}
-                    className="social-icon-btn w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:-translate-y-1"
-                  >
-                    <Icon size={18} />
-                  </a>
-                );
-              })}
-            </div>
-
-          </div>
-
-          <div className="relative flex w-full items-end justify-center pt-4 lg:h-full lg:w-[44%] lg:justify-end lg:pt-0">
-            <HeroPortrait />
+    <section id="home" aria-labelledby="intro-name">
+      <div className="wrap hero">
+        <div className="intro">
+          <div className="availability"><span /> Available for work</div>
+          <h1 id="intro-name">Sushant{' '}<br />Gautam<span>.</span></h1>
+          <p className="role">
+            <Typewriter text="Aspiring Full Stack Developer and AI Engineer" />
+          </p>
+          <p className="intro-copy">
+            Computer engineering student building full-stack applications and practical AI features with React, Django, and Python.
+          </p>
+          <div className="actions">
+            <a href="#gallery" className="button primary">View projects <ArrowDownRight /></a>
+            <button className="button" onClick={handleDownloadCV} type="button">Download CV <Download /></button>
           </div>
         </div>
+        <div className="portrait-art">
+          <div className="sun" aria-hidden="true" />
+          <HeroPortrait />
+        </div>
       </div>
-
+      <div className="wrap hero-foot">
+        <NepalTime />
+        <div className="inline-links">
+          <a href="https://github.com/sushant347" aria-label="GitHub"><Github /><span>GitHub</span></a>
+          <a href="https://www.instagram.com/sushantgautam258/" aria-label="Instagram"><Instagram /><span>Instagram</span></a>
+          <a href={contactEmailLink} aria-label="Email"><Mail /><span>Email</span></a>
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Home;
+}
