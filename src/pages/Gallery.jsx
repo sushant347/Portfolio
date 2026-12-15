@@ -133,7 +133,7 @@ const otherProjects = [
       'Full-stack electronics store with product search, cart management, and checkout. Demand forecasts support inventory planning.',
     tech: ['React', 'Django', 'Tailwind CSS', 'PostgreSQL', 'ML Forecasting'],
     github: 'https://github.com/sushant347/ElectroNest',
-    live: '/demos/electronest.html',
+    live: 'https://electro-nest.vercel.app/',
     image: electronestImg,
   },
   {
